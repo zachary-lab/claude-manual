@@ -1,0 +1,3395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI 全功能活用教學手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f0e8;
+  --surface:#fffdf7;
+  --surface2:#fff8ee;
+  --border:#e8dcc8;
+  --border2:#d4c4a8;
+  --coral:#e8735a;
+  --coral2:#f09070;
+  --coral3:#fcd4c8;
+  --teal:#4a9b8c;
+  --teal2:#7ec8b8;
+  --teal3:#d4f0ea;
+  --blue:#5b8dd9;
+  --blue2:#8ab8f0;
+  --blue3:#deeeff;
+  --purple:#9b7ec8;
+  --purple3:#ede0ff;
+  --gold:#d4a43a;
+  --gold3:#fff4cc;
+  --green:#5a9b6a;
+  --green3:#d4f0da;
+  --red:#d45a5a;
+  --red3:#fddada;
+  --text:#3a3020;
+  --text2:#6a5c40;
+  --text3:#9a8c70;
+  --shadow:rgba(80,60,20,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Sans TC',sans-serif;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* ── DECO PATTERN ── */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(232,115,90,.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(74,155,140,.06) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:0;left:0;
+  width:256px;height:100vh;
+  background:var(--surface);
+  border-right:2px solid var(--border);
+  overflow-y:auto;z-index:100;
+  display:flex;flex-direction:column;
+  box-shadow:2px 0 12px var(--shadow);
+}
+.sidebar-logo{
+  padding:24px 18px 18px;
+  border-bottom:2px dashed var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.logo-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--coral),var(--gold));
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  box-shadow:0 3px 10px rgba(232,115,90,.3);
+}
+.logo-text{font-size:12px;color:var(--text2);line-height:1.5;}
+.logo-text strong{color:var(--text);font-size:15px;display:block;}
+.sidebar nav{padding:14px 0;flex:1;}
+.nav-section{
+  padding:10px 18px 4px;
+  font-size:11px;color:var(--text3);
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:700;
+}
+.nav-link{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 18px;
+  color:var(--text2);text-decoration:none;
+  font-size:13px;transition:all .2s;
+  border-radius:0 20px 20px 0;
+  margin-right:10px;
+}
+.nav-link:hover,.nav-link.active{
+  color:var(--coral);
+  background:var(--coral3);
+}
+.nav-link .n{
+  min-width:26px;height:22px;
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--text3);font-weight:700;
+  flex-shrink:0;padding:0 3px;
+  font-family:'Noto Sans TC',sans-serif;
+}
+.nav-link:hover .n,.nav-link.active .n{
+  background:var(--coral);border-color:var(--coral);color:#fff;
+}
+.sidebar-footer{
+  padding:14px 18px;border-top:2px dashed var(--border);
+  font-size:11px;color:var(--text3);
+}
+
+/* ── MAIN ── */
+.main{margin-left:256px;position:relative;z-index:1;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--surface) 0%,var(--coral3) 100%);
+  border-bottom:2px solid var(--border);
+  padding:56px 60px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'🤖';
+  position:absolute;right:60px;top:40px;
+  font-size:80px;opacity:.12;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;
+  border:2px solid var(--coral3);
+  color:var(--coral);
+  padding:5px 14px;border-radius:30px;
+  font-size:13px;font-weight:700;
+  margin-bottom:18px;
+  box-shadow:0 2px 8px rgba(232,115,90,.15);
+}
+.hero h1{
+  font-family:'Noto Serif TC',serif;
+  font-size:38px;font-weight:700;
+  line-height:1.25;margin-bottom:14px;
+  color:var(--text);
+}
+.hero h1 span{color:var(--coral);}
+.hero p{color:var(--text2);font-size:16px;max-width:580px;margin-bottom:28px;}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-tag{
+  background:#fff;
+  border:2px solid var(--border);
+  padding:4px 14px;border-radius:20px;
+  font-size:13px;color:var(--text2);
+}
+
+/* ── SECTION ── */
+.section{
+  padding:52px 60px;
+  border-bottom:2px solid var(--border);
+  background:var(--surface);
+}
+.section:nth-child(even){background:var(--surface2);}
+.section-header{
+  display:flex;align-items:flex-start;gap:18px;
+  margin-bottom:32px;
+}
+.section-icon{
+  width:52px;height:52px;
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+  box-shadow:0 3px 10px var(--shadow);
+}
+.icon-coral{background:var(--coral3);border:2px solid var(--coral2);}
+.icon-teal{background:var(--teal3);border:2px solid var(--teal2);}
+.icon-blue{background:var(--blue3);border:2px solid var(--blue2);}
+.icon-purple{background:var(--purple3);border:2px solid #c4a0e8;}
+.icon-gold{background:var(--gold3);border:2px solid #e8c860;}
+.icon-green{background:var(--green3);border:2px solid #8acc9a;}
+.section-title-wrap{flex:1;}
+.section-label{
+  font-size:11px;color:var(--coral);
+  letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;margin-bottom:4px;
+}
+.section h2{
+  font-family:'Noto Serif TC',serif;
+  font-size:26px;font-weight:700;color:var(--text);
+  line-height:1.3;
+}
+
+/* ── LEAD ── */
+.lead{
+  font-size:15px;color:var(--text2);
+  margin-bottom:28px;
+  padding:14px 18px;
+  background:var(--coral3);
+  border-left:4px solid var(--coral);
+  border-radius:0 12px 12px 0;
+  max-width:780px;
+}
+
+/* ── HEADINGS ── */
+h3{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;color:var(--teal);
+  margin:32px 0 12px;
+  display:flex;align-items:center;gap:8px;
+}
+h3::before{
+  content:'';display:inline-block;
+  width:6px;height:18px;
+  background:var(--teal);border-radius:3px;
+}
+h4{font-size:14px;color:var(--text2);font-weight:700;margin:24px 0 8px;}
+p{color:var(--text2);margin-bottom:12px;max-width:800px;font-size:14px;}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;margin:16px 0 28px;border-radius:14px;
+  border:2px solid var(--border);box-shadow:0 2px 10px var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+thead tr{background:var(--bg);}
+th{padding:12px 16px;text-align:left;font-weight:700;font-size:12px;
+  letter-spacing:.8px;text-transform:uppercase;color:var(--text2);
+  border-bottom:2px solid var(--border);}
+td{padding:11px 16px;border-bottom:1.5px solid var(--border);
+  color:var(--text2);vertical-align:top;font-size:14px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(232,115,90,.04);}
+
+/* ── TAGS ── */
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;}
+.tg{background:var(--green3);color:var(--green);border:1.5px solid #8acc9a;}
+.tb{background:var(--blue3);color:var(--blue);border:1.5px solid var(--blue2);}
+.to{background:var(--coral3);color:var(--coral);border:1.5px solid var(--coral2);}
+.tr{background:var(--red3);color:var(--red);border:1.5px solid #e89090;}
+.tp{background:var(--purple3);color:var(--purple);border:1.5px solid #c4a0e8;}
+.tgold{background:var(--gold3);color:var(--gold);border:1.5px solid #e8c860;}
+.tc{background:#fff4e0;color:#c07800;border:1.5px solid #e8c060;}
+
+/* ── ENGINE CARDS ── */
+.engine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 32px;}
+.engine-card{
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 3px 12px var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.engine-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--shadow);}
+.engine-head{
+  padding:20px 20px 14px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  border-bottom:2px solid var(--border);
+}
+.engine-head .e-icon{font-size:36px;margin-bottom:10px;display:block;}
+.engine-head strong{font-size:18px;font-family:'Noto Serif TC',serif;display:block;margin-bottom:4px;}
+.engine-head .e-sub{font-size:12px;color:var(--text3);}
+.engine-chat .engine-head{background:var(--blue3);}
+.engine-cowork .engine-head{background:var(--purple3);}
+.engine-code .engine-head{background:var(--green3);}
+.engine-body{padding:16px;}
+.engine-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text2);}
+.engine-row::before{content:'•';color:var(--coral);font-weight:700;flex-shrink:0;margin-top:2px;}
+.engine-fee{
+  margin-top:12px;padding:8px 12px;
+  border-radius:10px;text-align:center;
+  font-size:12px;font-weight:700;
+}
+
+/* ── STEP LIST ── */
+.steps{display:flex;flex-direction:column;gap:0;margin:16px 0 28px;max-width:760px;}
+.step{display:flex;gap:18px;position:relative;}
+.step::before{
+  content:'';position:absolute;left:16px;top:38px;
+  width:2px;height:calc(100% - 18px);
+  background:var(--border2);
+}
+.step:last-child::before{display:none;}
+.step-num{
+  width:34px;height:34px;
+  background:var(--coral);
+  border:3px solid #fff;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;
+  flex-shrink:0;z-index:1;
+  box-shadow:0 2px 8px rgba(232,115,90,.3);
+}
+.step-body{padding:4px 0 26px;flex:1;}
+.step-body strong{color:var(--text);font-size:15px;display:block;margin-bottom:4px;}
+.step-body p{margin:0;font-size:14px;}
+
+/* ── CALLOUT ── */
+.callout{
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-left:5px solid var(--coral);
+  border-radius:0 14px 14px 0;
+  padding:14px 18px;
+  margin:14px 0 22px;max-width:780px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.callout-title{color:var(--coral);font-weight:700;font-size:13px;margin-bottom:5px;}
+.callout-teal{border-left-color:var(--teal);}
+.callout-teal .callout-title{color:var(--teal);}
+.callout-gold{border-left-color:var(--gold);}
+.callout-gold .callout-title{color:var(--gold);}
+
+/* ── PROMPT CARDS ── */
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin:16px 0 28px;}
+.pcard{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px var(--shadow);}
+.pcard-head{
+  padding:12px 16px;
+  border-bottom:2px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.pcard-head .pi{font-size:20px;}
+.pcard-head strong{font-size:14px;color:var(--text);flex:1;}
+.pcard-body{padding:14px 16px;}
+.pcard-scene{font-size:12px;color:var(--text3);margin-bottom:8px;font-weight:700;letter-spacing:.5px;}
+.pbox{
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:10px;padding:12px 14px;
+  font-size:13px;line-height:1.7;
+  color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+  margin-bottom:8px;
+  font-family:'Noto Sans TC',sans-serif;
+}
+.presult{
+  font-size:12px;color:var(--teal);
+  font-weight:700;
+  display:flex;align-items:center;gap:6px;
+}
+.presult::before{content:'✓';}
+
+/* ── INFO CARDS ── */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:16px 0 28px;}
+.icard{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:14px;padding:18px;
+  transition:border-color .2s,transform .2s;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.icard:hover{border-color:var(--coral);transform:translateY(-2px);}
+.icard .ii{font-size:30px;margin-bottom:10px;display:block;}
+.icard strong{color:var(--text);font-size:14px;display:block;margin-bottom:5px;}
+.icard p{font-size:13px;margin:0;color:var(--text2);}
+
+/* ── SKILL ANATOMY ── */
+.skill-anatomy{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;
+  margin:16px 0 28px;
+}
+.skill-part{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:14px;padding:16px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.skill-part .sp-num{
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;
+  margin-bottom:8px;
+}
+.skill-part strong{font-size:14px;color:var(--text);display:block;margin-bottom:5px;}
+.skill-part p{font-size:13px;margin:0;color:var(--text2);}
+
+/* ── USAGE TABS ── */
+.usage-section{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:16px;margin:16px 0 28px;
+  overflow:hidden;box-shadow:0 2px 10px var(--shadow);
+  max-width:900px;
+}
+.usage-head{
+  padding:14px 20px;background:var(--bg);
+  border-bottom:2px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.usage-head .uh-icon{font-size:20px;}
+.usage-head strong{font-size:15px;color:var(--text);}
+.usage-head .uh-tag{margin-left:auto;}
+.usage-body{padding:18px 20px;}
+.usage-row{
+  display:grid;grid-template-columns:1fr 2fr;gap:14px;
+  padding:12px 0;border-bottom:1.5px dashed var(--border);
+  align-items:start;
+}
+.usage-row:last-child{border-bottom:none;}
+.usage-scene{font-size:13px;font-weight:700;color:var(--text2);}
+.usage-prompt{
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 12px;
+  font-size:13px;color:var(--text);
+  font-family:'Noto Sans TC',sans-serif;
+  white-space:pre-wrap;word-break:break-word;
+}
+
+/* ── WARNING BOX ── */
+.warn-box{
+  background:var(--gold3);
+  border:2px solid #e8c860;
+  border-radius:14px;
+  padding:16px 18px;
+  margin:14px 0 22px;max-width:780px;
+  display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.warn-box .wi{font-size:24px;flex-shrink:0;}
+.warn-box div{flex:1;}
+.warn-box strong{color:var(--gold);display:block;margin-bottom:4px;font-size:14px;}
+.warn-box p{margin:0;font-size:13px;color:var(--text2);}
+
+/* ── PERSONA HEADER ── */
+.persona-header{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-radius:14px;
+  margin-bottom:20px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.persona-avatar{
+  width:52px;height:52px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.persona-header strong{font-size:16px;color:var(--text);display:block;margin-bottom:3px;}
+.persona-header p{font-size:13px;color:var(--text2);margin:0;}
+
+/* ── DO/DONT ── */
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 24px;max-width:780px;}
+.do-box,.dont-box{border-radius:14px;padding:16px;border:2px solid;}
+.do-box{background:var(--green3);border-color:#8acc9a;}
+.do-box h5{color:var(--green);margin-bottom:10px;font-size:13px;}
+.dont-box{background:var(--red3);border-color:#e89090;}
+.dont-box h5{color:var(--red);margin-bottom:10px;font-size:13px;}
+.do-box li,.dont-box li{
+  font-size:13px;color:var(--text2);
+  margin-bottom:6px;list-style:none;
+  padding-left:18px;position:relative;
+}
+.do-box li::before{content:'✓ ';color:var(--green);position:absolute;left:0;font-weight:700;}
+.dont-box li::before{content:'✗ ';color:var(--red);position:absolute;left:0;font-weight:700;}
+
+/* ── PLAN CARDS ── */
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 28px;}
+.plan-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 2px 10px var(--shadow);
+  transition:transform .2s;
+}
+.plan-card:hover{transform:translateY(-3px);}
+.plan-card.hl{border-color:var(--coral);}
+.plan-head{padding:16px;background:var(--bg);border-bottom:2px solid var(--border);}
+.plan-head .pn{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+.plan-head .pp{font-size:22px;font-weight:700;color:var(--coral);}
+.plan-head .pu{font-size:11px;color:var(--text3);}
+.plan-body{padding:14px 16px;}
+.pf{font-size:13px;color:var(--text2);padding:3px 0;
+  display:flex;align-items:flex-start;gap:8px;}
+.pf::before{content:'✓';color:var(--green);flex-shrink:0;font-size:12px;margin-top:2px;font-weight:700;}
+.pf.no::before{content:'✕';color:var(--text3);}
+
+/* ── CONNECTOR LIST ── */
+.conn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:16px 0 28px;}
+.conn-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:12px;padding:14px 16px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 6px var(--shadow);
+  transition:border-color .2s,transform .2s;
+}
+.conn-card:hover{border-color:var(--teal);transform:translateY(-2px);}
+.conn-card .ci{font-size:24px;flex-shrink:0;}
+.conn-card div strong{font-size:13px;color:var(--text);display:block;}
+.conn-card div span{font-size:11px;color:var(--text3);}
+
+/* ── FORMULA ── */
+.formula{
+  background:var(--bg);border:2px solid var(--border);
+  border-radius:12px;padding:14px 22px;
+  margin:14px 0 22px;max-width:700px;
+  font-size:15px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.formula span{color:var(--text3);font-size:13px;font-weight:400;}
+.formula em{color:var(--coral);font-style:normal;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--coral);}
+
+/* ── PRINT ── */
+@media print{.sidebar{display:none;}.main{margin-left:0;}}
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 768px) {
+  .sidebar{
+    position:fixed;
+    left:-256px;
+    width:256px;
+    transition:left .3s;
+    z-index:999;
+    box-shadow:4px 0 12px rgba(0,0,0,.2);
+  }
+  .sidebar.open{left:0;}
+  .main{margin-left:0;}
+  .hero{padding:32px 20px 28px;}
+  .hero h1{font-size:26px;}
+  .hero p{font-size:14px;}
+  .section{padding:32px 20px;}
+  .section-header{flex-direction:column;align-items:flex-start;}
+  .section-icon{width:42px;height:42px;font-size:20px;}
+  .section h2{font-size:22px;}
+  .lead{font-size:14px;padding:12px 14px;}
+  .engine-grid,.info-grid,.skill-anatomy,.conn-grid,.plan-grid,.prompt-grid{
+    grid-template-columns:1fr;
+  }
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{min-width:600px;font-size:13px;}
+  .dodont{grid-template-columns:1fr;}
+  .steps{max-width:100%;}
+  .usage-row{grid-template-columns:1fr;gap:8px;}
+  .pcard-body,.usage-body{font-size:13px;}
+  /* Mobile menu toggle */
+  body::after{
+    content:'☰';
+    position:fixed;
+    top:16px;left:16px;
+    width:44px;height:44px;
+    background:var(--coral);
+    color:#fff;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:700;
+    box-shadow:0 4px 12px rgba(232,115,90,.4);
+    z-index:1000;
+    cursor:pointer;
+  }
+}
+@media (min-width: 769px) {
+  body::after{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════╗ -->
+<!--  SIDEBAR                   -->
+<!-- ╚══════════════════════════╝ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🤖</div>
+    <div class="logo-text"><strong>Claude AI 活用手冊</strong>辦公室實戰版 2026</div>
+  </div>
+  <nav>
+    <div class="nav-section">基礎入門</div>
+    <a href="#s0"  class="nav-link"><span class="n">01</span> Claude 是什麼</a>
+    <a href="#s1"  class="nav-link"><span class="n">02</span> Claude 三大引擎</a>
+    <a href="#s2"  class="nav-link"><span class="n">03</span> 帳號設定入門</a>
+    <a href="#s2b" class="nav-link"><span class="n">04</span> 新手介面設定指南</a>
+    <a href="#s3"  class="nav-link"><span class="n">05</span> 流量管理</a>
+    <a href="#s3b" class="nav-link"><span class="n">06</span> Prompt 撰寫技巧</a>
+
+    <div class="nav-section">四大功能</div>
+    <a href="#s4"  class="nav-link"><span class="n">07</span> Chat 聊天運用</a>
+    <a href="#s5"  class="nav-link"><span class="n">08</span> Cowork 電腦代理</a>
+    <a href="#s6"  class="nav-link"><span class="n">09</span> Skill 技能封裝</a>
+    <a href="#s6b" class="nav-link"><span class="n">10</span> Projects 專案功能</a>
+    <a href="#s6c" class="nav-link"><span class="n">11</span> Artifacts 產出物</a>
+    <a href="#s7"  class="nav-link"><span class="n">12</span> Plugins 外部串接</a>
+
+    <div class="nav-section">職能應用</div>
+    <a href="#s7b" class="nav-link"><span class="n">13</span> 每日自動化案例</a>
+    <a href="#s8"  class="nav-link"><span class="n">14</span> 業務 · 市場開發</a>
+    <a href="#s9"  class="nav-link"><span class="n">15</span> 研發 · 專利作業</a>
+    <a href="#s10" class="nav-link"><span class="n">16</span> 行政 · 會議管理</a>
+    <a href="#s11" class="nav-link"><span class="n">17</span> 主管 · 決策分析</a>
+    <a href="#s12" class="nav-link"><span class="n">18</span> 內部講師</a>
+    <a href="#s12b" class="nav-link"><span class="n">19</span> 採購 · 比價管理</a>
+
+    <div class="nav-section">附錄</div>
+    <a href="#s13" class="nav-link"><span class="n">20</span> 方案比較</a>
+    <a href="#s14" class="nav-link"><span class="n">21</span> 常見 Q&amp;A</a>
+  </nav>
+  <div class="sidebar-footer">
+    內部教育訓練資料 · 2026<br>
+    claude.ai · Anthropic
+  </div>
+</nav>
+
+<!-- ╔══════════════════════════╗ -->
+<!--  MAIN                      -->
+<!-- ╚══════════════════════════╝ -->
+<main class="main">
+
+<!-- ══════ HERO ══════ -->
+<div class="hero">
+  <div class="hero-badge">🎓 AI 工具教育訓練手冊</div>
+  <h1>Claude AI<br><span>辦公室全功能</span>活用手冊</h1>
+  <p>從帳號設定、Chat / Cowork / Skill / Plugins 四大功能，到業務、研發、行政、主管、講師五大職能的實戰範例，讓每位同仁都能把 AI 變成隨時待命的智能副駕駛。</p>
+  <div class="hero-tags">
+    <span class="hero-tag">💬 Chat 對話功能</span>
+    <span class="hero-tag">🖥️ Cowork 電腦代理</span>
+    <span class="hero-tag">🎯 Skill 技能封裝</span>
+    <span class="hero-tag">🔌 Plugins 工具串接</span>
+  </div>
+</div>
+
+<!-- ══════ S0: Claude 是什麼 ══════ -->
+<section class="section" id="s0">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🤖</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Introduction</div>
+      <h2>Claude 是什麼？</h2>
+    </div>
+  </div>
+
+  <div class="lead">Claude 是美國 Anthropic 公司開發的 AI 大型語言模型。以「有幫助、誠實、無害（HHH）」為核心設計原則，主打安全性與長文件處理能力，是企業辦公最常被採用的 AI 助理之一。</div>
+
+  <h3>核心能力一覽</h3>
+  <div class="info-grid">
+    <div class="icard"><span class="ii">✍️</span><strong>文字生成</strong><p>起草公文、Email、SOP、會議紀錄、規範文件</p></div>
+    <div class="icard"><span class="ii">📊</span><strong>資料分析</strong><p>整理表格、摘要報告、比較方案、統計摘要</p></div>
+    <div class="icard"><span class="ii">🔍</span><strong>長文閱讀</strong><p>200K token 超大上下文，可一次讀完整份合約或手冊</p></div>
+    <div class="icard"><span class="ii">🌐</span><strong>多語翻譯</strong><p>自動偵測語言並翻譯，保留語氣與專業術語</p></div>
+    <div class="icard"><span class="ii">💻</span><strong>Excel / 程式碼</strong><p>寫 VBA 腳本、Excel 公式、Python 自動化腳本</p></div>
+    <div class="icard"><span class="ii">🖼️</span><strong>圖片理解</strong><p>分析上傳的截圖、表單、發票、圖紙</p></div>
+    <div class="icard"><span class="ii">🖥️</span><strong>Cowork 代理</strong><p>操控電腦、自動處理本機資料夾、跨 App 作業</p></div>
+    <div class="icard"><span class="ii">🔗</span><strong>工具串接</strong><p>整合 Gmail、Google Drive、Slack、Notion 等</p></div>
+  </div>
+
+  <h3>Claude vs. 其他 AI 快速比較</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>比較項目</th><th>Claude 4.6</th><th>ChatGPT-4o</th><th>Gemini 2.0</th></tr></thead>
+      <tbody>
+        <tr><td>上下文視窗</td><td>200K token（Opus 可達 100 萬）</td><td>128K token</td><td>1M token</td></tr>
+        <tr><td>中文輸出品質</td><td><span class="tag tg">優</span></td><td><span class="tag tg">優</span></td><td><span class="tag tb">良</span></td></tr>
+        <tr><td>安全性 / 幻覺率</td><td><span class="tag tg">極低</span></td><td><span class="tag tb">中</span></td><td><span class="tag tb">中</span></td></tr>
+        <tr><td>電腦代理（Cowork）</td><td><span class="tag tg">✓ 內建</span></td><td><span class="tag to">部分</span></td><td><span class="tag tb">部分</span></td></tr>
+        <tr><td>企業資安合規</td><td><span class="tag tg">強</span></td><td><span class="tag tb">中</span></td><td><span class="tag tb">中</span></td></tr>
+        <tr><td>免費版可用性</td><td><span class="tag tb">有每日限制</span></td><td><span class="tag tb">有每日限制</span></td><td><span class="tag tg">較寬鬆</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 為什麼辦公室優先選 Claude？</div>
+    Claude 最大優勢在於「一次讀完整份文件 + 回應品質穩定 + 不容易亂說話（幻覺率低）」。合約審閱、採購比較、技術規範撰寫等長文件任務，比其他 AI 更可靠。搭配 Cowork 後，更能直接在電腦端自動化執行作業。
+  </div>
+</section>
+
+<!-- ══════ S1: 三大引擎 ══════ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🚀</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Core Engines</div>
+      <h2>Claude 三大核心引擎</h2>
+    </div>
+  </div>
+
+  <div class="lead">Claude 不只是一個聊天機器人，而是三種引擎組合的 AI 工作平台。選對引擎，任務效率翻倍。你的新角色：<strong>不再是超級員工，而是 AI 團隊的指揮官。</strong></div>
+
+  <div class="engine-grid">
+    <div class="engine-card engine-chat">
+      <div class="engine-head">
+        <span class="e-icon">💬</span>
+        <strong>Chat（對話）</strong>
+        <span class="e-sub">你的智囊團</span>
+      </div>
+      <div class="engine-body">
+        <div class="engine-row">寫企劃、分析文字、起草公文</div>
+        <div class="engine-row">只讀取你上傳的文字與單一檔案</div>
+        <div class="engine-row">輸入書名→一鍵解析全書精華</div>
+        <div class="engine-row">加上「HTML」關鍵字→產出視覺化儀表板</div>
+        <div class="engine-fee" style="background:var(--blue3);color:var(--blue);">💰 免費版即可使用</div>
+      </div>
+    </div>
+    <div class="engine-card engine-cowork">
+      <div class="engine-head">
+        <span class="e-icon">🖥️</span>
+        <strong>Cowork（協作）</strong>
+        <span class="e-sub">你的超級電腦助理</span>
+      </div>
+      <div class="engine-body">
+        <div class="engine-row">直接操作本機資料夾、讀取 Excel 原始檔</div>
+        <div class="engine-row">白話文下指令做樞紐分析與報表</div>
+        <div class="engine-row">凌亂資料夾大掃除、自動分類重命名</div>
+        <div class="engine-row">前手交接信件自動撈取 pending 事項</div>
+        <div class="engine-fee" style="background:var(--purple3);color:var(--purple);">💰 需付費（Pro 版）+ 桌面 App</div>
+      </div>
+    </div>
+    <div class="engine-card engine-code">
+      <div class="engine-head">
+        <span class="e-icon">⚙️</span>
+        <strong>Code（程式碼）</strong>
+        <span class="e-sub">你的開發團隊</span>
+      </div>
+      <div class="engine-body">
+        <div class="engine-row">用白話文下指令，AI 自動編寫腳本</div>
+        <div class="engine-row">每日逾期報表一鍵自動發送 Email</div>
+        <div class="engine-row">不懂程式沒關係，只要講清楚你要什麼</div>
+        <div class="engine-row">系統自動執行：讀Excel→篩選→發信</div>
+        <div class="engine-fee" style="background:var(--green3);color:var(--green);">💰 需付費（Pro 版）+ 終端機</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 Brady 黃金法則（Brady 影片精華）</div>
+    「Chat 是你問它答；Cowork 是你下指令，它直接在你電腦裡動手做；Code 則讓它寫好腳本，以後按一鍵就自動跑。三個引擎不衝突，根據任務複雜度組合使用。」
+  </div>
+</section>
+
+<!-- ══════ S2: 帳號設定 ══════ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-icon icon-coral">⚙️</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Setup</div>
+      <h2>帳號建立與初始設定</h2>
+    </div>
+  </div>
+
+  <div class="lead">新手最重要的兩步：先設定「你是誰」（Capability），再建立第一個 Skill。省略這兩步，AI 每次都在猜你的需求。</div>
+
+  <h3>📋 註冊步驟</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>前往 claude.ai，點擊 Sign up</strong>
+        <p>建議用 Chrome / Edge。可選 Google 帳號快速登入（最方便）或 Email 驗證。台灣直接可用，無需 VPN。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>手機驗證 → 選 Taiwan，輸入門號</strong>
+        <p>收簡訊驗證碼 → 輸入 → 勾選已滿 18 歲 → 確認。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>🌟 新手第一步：設定 Capability（最重要！）</strong>
+        <p>路徑：左下角頭像 → Settings → Capability<br>
+        填入你的職位與產業背景，AI 才會從你的專業角度給出有用建議，而不是說廢話。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>選擇感興趣主題</strong>
+        <p>選 3 個（如：商業策略、資料分析、語言/寫作），讓 Claude 了解你的主要用途。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>📝 Capability 設定範本（直接複製貼上）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>職能</th><th>Capability 填寫範本</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag to">業務</span></td>
+          <td>我是[貴公司]的業務人員，負責外銷客戶開發與維繫，主要市場為歐美與東南亞。常需分析競品報價、撰寫開發信、研究目標市場潛力。請以外銷業務視角給出建議。</td></tr>
+        <tr><td><span class="tag tb">研發</span></td>
+          <td>我是[貴公司]的研發工程師，負責產品設計改良與專利申請。常需分析競品專利、整理技術文件、了解滑軌規格與市場應用。請以機械工程與知識產權視角回應。</td></tr>
+        <tr><td><span class="tag tgold">行政</span></td>
+          <td>我是[貴公司]的管理部人員，負責 HR、總務與行政。常需起草公文、整理會議記錄、追蹤決議事項。請使用繁體中文、條列式輸出。</td></tr>
+        <tr><td><span class="tag tp">主管</span></td>
+          <td>我是[貴公司]的部門主管，負責業務/生產統籌決策。需要跨部門數據整合、財報分析、客戶策略規劃。請給出具有商業結論的分析，不要只列數據。</td></tr>
+        <tr><td><span class="tag tg">講師</span></td>
+          <td>我是公司內部教育訓練講師，負責整理現場製造與品管的操作知識、設計教材。常需將工程師的實務經驗轉化為易懂的標準教材。請以教學設計師視角協助。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════ S2b: 新手介面設定指南 ══════ -->
+<section class="section" id="s2b">
+  <div class="section-header">
+    <div class="section-icon icon-green">🗺️</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Interface Guide</div>
+      <h2>新手介面設定指南</h2>
+    </div>
+  </div>
+
+  <div class="lead">第一次登入後，建議按以下順序完成 5 個關鍵設定。各入口位置不太直覺，本章節帶你找到每一個正確位置，避免找不到而放棄。</div>
+
+  <!-- ── 介面地圖 ── -->
+  <h3>🖥️ claude.ai 介面入口地圖（修正版）</h3>
+  <div style="background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:22px;margin:14px 0 24px;max-width:840px;box-shadow:0 2px 8px var(--shadow);">
+    <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto 16px;">
+      <defs>
+        <filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/></filter>
+      </defs>
+
+      <!-- 整體外框 -->
+      <rect x="1" y="1" width="798" height="378" rx="14" fill="#fffdf7" stroke="#d4c4a8" stroke-width="2"/>
+
+      <!-- ══ 左側欄 ══ -->
+      <rect x="1" y="1" width="198" height="378" rx="14" fill="#f0ece0" stroke="none"/>
+      <!-- 右邊界線 -->
+      <line x1="199" y1="1" x2="199" y2="379" stroke="#e0d4bc" stroke-width="1.5"/>
+
+      <!-- Logo -->
+      <rect x="14" y="14" width="170" height="38" rx="8" fill="#fffdf7" stroke="#e0d4bc" stroke-width="1.5" filter="url(#sh)"/>
+      <rect x="20" y="20" width="26" height="26" rx="6" fill="#e8735a"/>
+      <text x="34" y="30" font-size="10" fill="#fff" font-family="sans-serif" font-weight="700" text-anchor="middle">C</text>
+      <text x="52" y="28" font-size="9.5" fill="#3a3020" font-family="sans-serif" font-weight="700">Claude AI</text>
+      <text x="52" y="40" font-size="8" fill="#9a8c70" font-family="sans-serif">claude.ai</text>
+
+      <!-- ★ A: New Chat 按鈕（左上） -->
+      <rect x="14" y="60" width="170" height="28" rx="8" fill="#e8735a" filter="url(#sh)"/>
+      <text x="99" y="78" font-size="9.5" fill="white" font-family="sans-serif" text-anchor="middle" font-weight="700">✏️  New Chat</text>
+      <!-- A 標籤 -->
+      <circle cx="184" cy="60" r="9" fill="#e8735a" stroke="#fff" stroke-width="1.5"/>
+      <text x="184" y="64" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">A</text>
+
+      <!-- ★ B: Customize 按鈕（左上，New Chat 下方） -->
+      <rect x="14" y="95" width="170" height="28" rx="8" fill="#4a9b8c" filter="url(#sh)"/>
+      <text x="99" y="113" font-size="9.5" fill="white" font-family="sans-serif" text-anchor="middle" font-weight="700">⚙️  Customize</text>
+      <!-- B 標籤 -->
+      <circle cx="184" cy="95" r="9" fill="#4a9b8c" stroke="#fff" stroke-width="1.5"/>
+      <text x="184" y="99" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">B</text>
+
+      <!-- PROJECTS 區 -->
+      <text x="18" y="142" font-size="7.5" fill="#9a8c70" font-family="sans-serif" font-weight="700" letter-spacing="1">PROJECTS</text>
+      <rect x="14" y="148" width="170" height="24" rx="6" fill="#fffdf7" stroke="#e0d4bc" stroke-width="1.5"/>
+      <text x="24" y="164" font-size="8.5" fill="#3a3020" font-family="sans-serif">📂  + New Project</text>
+      <!-- C 標籤 -->
+      <circle cx="175" cy="160" r="8" fill="#5b8dd9" stroke="#fff" stroke-width="1.5"/>
+      <text x="175" y="164" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">C</text>
+
+      <!-- RECENTS -->
+      <text x="18" y="190" font-size="7.5" fill="#9a8c70" font-family="sans-serif" font-weight="700" letter-spacing="1">RECENTS</text>
+      <rect x="14" y="196" width="170" height="20" rx="4" fill="#fffdf7" stroke="#e0d4bc" stroke-width="1"/>
+      <text x="22" y="210" font-size="8" fill="#9a8c70" font-family="sans-serif">最近的對話紀錄...</text>
+      <rect x="14" y="219" width="170" height="20" rx="4" fill="#fffdf7" stroke="#e0d4bc" stroke-width="1"/>
+      <text x="22" y="233" font-size="8" fill="#9a8c70" font-family="sans-serif">更早的對話紀錄...</text>
+      <rect x="14" y="242" width="170" height="20" rx="4" fill="#fffdf7" stroke="#e0d4bc" stroke-width="1"/>
+      <text x="22" y="256" font-size="8" fill="#9a8c70" font-family="sans-serif">更早的對話紀錄...</text>
+
+      <!-- ★ D: 左下角頭像 → Settings（重要！） -->
+      <rect x="1" y="318" width="198" height="61" rx="0" fill="#e8e0cc"/>
+      <rect x="1" y="318" width="198" height="61" rx="0" fill="#e8e0cc" stroke="#d4c4a8" stroke-width="1"/>
+      <!-- 左下角圓角修正 -->
+      <rect x="1" y="340" width="14" height="39" fill="#e8e0cc"/>
+      <rect x="185" y="340" width="14" height="39" fill="#e8e0cc"/>
+      <circle cx="28" cy="348" r="14" fill="#d4a43a" stroke="#fff" stroke-width="2"/>
+      <text x="28" y="352" font-size="10" fill="white" text-anchor="middle" font-family="sans-serif" font-weight="700">U</text>
+      <text x="48" y="342" font-size="8.5" fill="#3a3020" font-family="sans-serif" font-weight="700">使用者帳號</text>
+      <text x="48" y="354" font-size="8" fill="#9a8c70" font-family="sans-serif">點擊頭像 → Settings</text>
+      <text x="48" y="366" font-size="7.5" fill="#d4a43a" font-family="sans-serif" font-weight="700">⬅ Profile / Memory / Connectors 在這裡</text>
+      <!-- D 標籤 -->
+      <circle cx="181" cy="348" r="9" fill="#d4a43a" stroke="#fff" stroke-width="1.5"/>
+      <text x="181" y="352" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">D</text>
+
+      <!-- ══ 主內容區 ══ -->
+      <rect x="200" y="1" width="598" height="378" rx="0" fill="#fffdf7"/>
+
+      <!-- 歡迎文字 -->
+      <text x="499" y="100" font-size="15" fill="#3a3020" font-family="sans-serif" text-anchor="middle" font-weight="700">How can I help you today?</text>
+      <text x="499" y="118" font-size="9" fill="#9a8c70" font-family="sans-serif" text-anchor="middle">你有什麼需要我協助的呢？</text>
+
+      <!-- 對話輸入框 -->
+      <rect x="218" y="240" width="562" height="58" rx="14" fill="#f0ece0" stroke="#d4c4a8" stroke-width="2"/>
+      <text x="238" y="273" font-size="9" fill="#9a8c70" font-family="sans-serif">輸入問題或指令，按 Enter 送出...</text>
+
+      <!-- ★ E: Model 選擇器（輸入框右下角） -->
+      <rect x="648" y="249" width="122" height="24" rx="8" fill="#fffdf7" stroke="#d4a43a" stroke-width="2"/>
+      <text x="709" y="265" font-size="8" fill="#3a3020" font-family="sans-serif" text-anchor="middle" font-weight="700">Claude Sonnet 4.6 ▾</text>
+      <!-- E 標籤 -->
+      <circle cx="768" cy="249" r="9" fill="#d4a43a" stroke="#fff" stroke-width="1.5"/>
+      <text x="768" y="253" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">E</text>
+
+      <!-- 工具列（輸入框下方，左側） -->
+      <rect x="218" y="307" width="82" height="22" rx="8" fill="#fff4cc" stroke="#e8c860" stroke-width="1.5"/>
+      <text x="259" y="322" font-size="7.5" fill="#d4a43a" text-anchor="middle" font-family="sans-serif" font-weight="700">🔍 Web Search</text>
+      <rect x="306" y="307" width="72" height="22" rx="8" fill="#d4f0ea" stroke="#7ec8b8" stroke-width="1.5"/>
+      <text x="342" y="322" font-size="7.5" fill="#4a9b8c" text-anchor="middle" font-family="sans-serif" font-weight="700">⚙️ Code Exec</text>
+      <rect x="384" y="307" width="70" height="22" rx="8" fill="#ede0ff" stroke="#c4a0e8" stroke-width="1.5"/>
+      <text x="419" y="322" font-size="7.5" fill="#9b7ec8" text-anchor="middle" font-family="sans-serif" font-weight="700">✨ Artifacts</text>
+      <rect x="460" y="307" width="84" height="22" rx="8" fill="#fddada" stroke="#e89090" stroke-width="1.5"/>
+      <text x="502" y="322" font-size="7.5" fill="#d45a5a" text-anchor="middle" font-family="sans-serif" font-weight="700">🔬 Deep Research</text>
+
+      <!-- ★ Settings 彈窗示意（從D展開） -->
+      <rect x="204" y="290" width="0" height="0" rx="0" fill="none"/>
+
+    </svg>
+
+    <!-- 圖例說明 5 個標籤 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+      <div style="background:#fff;border:2px solid #e8735a;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;">
+        <span style="width:22px;height:22px;border-radius:50%;background:#e8735a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">A</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#e8735a;margin-bottom:3px;">New Chat（左上）</div>
+          <div style="font-size:12px;color:#6a5c40;">開新對話的按鈕，在左側欄最上方。每次要開始全新任務時點這裡。</div>
+        </div>
+      </div>
+      <div style="background:#fff;border:2px solid #4a9b8c;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;">
+        <span style="width:22px;height:22px;border-radius:50%;background:#4a9b8c;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">B</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#4a9b8c;margin-bottom:3px;">Customize（左上，New Chat 正下方）</div>
+          <div style="font-size:12px;color:#6a5c40;">Skill 的管理入口。點進去後選「<strong>Skills</strong>」，可新建、上傳、下載、刪除 Skill。</div>
+        </div>
+      </div>
+      <div style="background:#fff;border:2px solid #5b8dd9;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;">
+        <span style="width:22px;height:22px;border-radius:50%;background:#5b8dd9;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">C</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#5b8dd9;margin-bottom:3px;">Projects（左側欄中段）</div>
+          <div style="font-size:12px;color:#6a5c40;">點「+ New Project」新建專案。點擊既有 Project 名稱可進入，設定 Instructions 與上傳 Files。</div>
+        </div>
+      </div>
+      <div style="background:#fff;border:2px solid #d4a43a;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;">
+        <span style="width:22px;height:22px;border-radius:50%;background:#d4a43a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">D</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#d4a43a;margin-bottom:3px;">Settings（左下角頭像 → 點擊）</div>
+          <div style="font-size:12px;color:#6a5c40;">Profile（人設）、Memory（記憶）、Connectors（串接）的入口。點頭像後選「<strong>Settings</strong>」，進入後再從<strong>左側選單</strong>選對應項目。</div>
+        </div>
+      </div>
+      <div style="background:#fff;border:2px solid #d4a43a;border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;grid-column:1/-1;">
+        <span style="width:22px;height:22px;border-radius:50%;background:#d4a43a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">E</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#d4a43a;margin-bottom:3px;">模型選擇（對話輸入框右下角）</div>
+          <div style="font-size:12px;color:#6a5c40;">點擊輸入框右下角的「Claude Sonnet 4.6 ▾」可展開選擇其他模型（如 Opus）。<strong>注意：不在頁面頂部，而是輸入框內的右下角。</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings 展開後的左側選單說明 -->
+  <h3>⚙️ 進入 Settings 後的左側選單結構</h3>
+  <div class="callout callout-gold">
+    <div class="callout-title">⚠️ 重要：Settings 不只一層！</div>
+    點擊左下角頭像 → Settings 後，會開啟設定頁面。頁面<strong>左側還有一排分類選單</strong>，必須點選對應的分類才能找到目標設定。直接在頁面內找找不到，是因為還沒點左側選單切換到對的分類。
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Settings 左側選單項目</th><th>裡面有什麼</th><th>新手要設定的項目</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Profile</strong></td>
+          <td>姓名、生日、Preferences（個人偏好說明）</td>
+          <td>✅ 填寫 Preferences：告訴 Claude 你的職位與工作背景</td>
+        </tr>
+        <tr>
+          <td><strong>Memory</strong></td>
+          <td>跨對話記憶開關、已儲存的記憶內容管理</td>
+          <td>✅ 開啟 Memory 開關</td>
+        </tr>
+        <tr>
+          <td><strong>Connectors</strong><br><span style="font-size:11px;color:#9a8c70;">（或 Integrations）</span></td>
+          <td>Gmail、Google Drive、Google Calendar、Office 365 等外部工具授權</td>
+          <td>✅ 點選要串接的服務，依指示完成 OAuth 授權</td>
+        </tr>
+        <tr>
+          <td><strong>Appearance</strong></td>
+          <td>深色 / 淺色主題、語言設定</td>
+          <td>依個人偏好設定</td>
+        </tr>
+        <tr>
+          <td><strong>Privacy / Data</strong></td>
+          <td>對話資料是否用於訓練等隱私設定</td>
+          <td>企業用戶建議關閉訓練資料授權（或升級 Team 方案）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5 個關鍵設定 -->
+  <h3>🚀 新手必做的 5 個關鍵設定（含完整路徑）</h3>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>設定人設 / 職業背景（Profile Preferences）</strong>
+        <p>完整路徑：<strong>左下角頭像點擊 → 選「Settings」→ 設定頁左側選「Profile」→ 找到「Preferences」欄位填寫</strong><br>
+        填入職位與工作內容，Claude 就會從你的專業角度給建議。這是投資報酬率最高的設定。<br>
+        <em style="color:var(--coral);font-size:13px;">✏️ 範本：「我是 [職位]，主要工作是 [工作內容]，請一律使用繁體中文回應，優先使用條列式與表格格式，重要分析請在最後給出明確結論。」</em></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>開啟跨對話記憶（Memory）</strong>
+        <p>完整路徑：<strong>左下角頭像點擊 → 選「Settings」→ 設定頁左側選「Memory」→ 將開關切換為開啟</strong><br>
+        開啟後 Claude 跨對話記住你的偏好，不需每次重新說明。Pro 以上方案才有完整功能。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>串接外部工具（Connectors）</strong>
+        <p>完整路徑：<strong>左下角頭像點擊 → 選「Settings」→ 設定頁左側選「Connectors」（或 Integrations）→ 點選要串接的服務 → 完成 OAuth 授權</strong><br>
+        建議優先串接 <strong>Gmail</strong>（查信件）與 <strong>Google Calendar</strong>（查行程）。<br>
+        <em style="color:var(--teal);font-size:13px;">💡 授權後可直接問「幫我查今天的行程和相關未讀信件」，Claude 跨平台比對後統整給你。</em></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>建立 / 管理 Skill（技能庫）</strong>
+        <p>完整路徑：<strong>左上角「Customize」按鈕（New Chat 正下方）→ 點進後選「Skills」→ Create Skill / Upload / Download</strong><br>
+        ⚠️ 注意：Customize 不在 Settings 裡，而是在左側欄上方，與 New Chat 並排的獨立按鈕。<br>
+        在 Skills 頁面可新建、上傳同事分享的 Skill、下載分享給別人，以及管理觸發關鍵字。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <strong>建立第一個 Project（專案工作空間）</strong>
+        <p>完整路徑：<strong>左側欄中段「Projects」區塊 → 點「+ New Project」→ 輸入名稱 → 進入後填寫 Instructions 並上傳 Files</strong><br>
+        建議依部門或任務命名，如「業務開發」「行政管理」。進入 Project 後在左側可看到「Instructions」與「Files」設定入口。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 速查表（修正版） -->
+  <h3>📋 設定入口速查表</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>我要設定…</th><th>入口位置</th><th>完整路徑</th><th>優先</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>👤 人設 / Preferences</td>
+          <td><span class="tag to">D 左下角頭像</span></td>
+          <td>頭像 → Settings → 左側「<strong>Profile</strong>」→ Preferences</td>
+          <td><span class="tag to">🔴 第一</span></td>
+        </tr>
+        <tr>
+          <td>🧠 跨對話記憶</td>
+          <td><span class="tag to">D 左下角頭像</span></td>
+          <td>頭像 → Settings → 左側「<strong>Memory</strong>」→ 開啟</td>
+          <td><span class="tag to">🔴 第一</span></td>
+        </tr>
+        <tr>
+          <td>🔌 串接 Gmail / 行事曆</td>
+          <td><span class="tag to">D 左下角頭像</span></td>
+          <td>頭像 → Settings → 左側「<strong>Connectors</strong>」→ 選服務授權</td>
+          <td><span class="tag tgold">🟡 第二</span></td>
+        </tr>
+        <tr>
+          <td>🎯 Skill 管理</td>
+          <td><span class="tag tg">B 左上 Customize</span></td>
+          <td>左上角「<strong>Customize</strong>」→「<strong>Skills</strong>」→ 新增 / 上傳 / 下載</td>
+          <td><span class="tag tgold">🟡 第二</span></td>
+        </tr>
+        <tr>
+          <td>📂 建立 Project</td>
+          <td><span class="tag tb">C 左側欄中段</span></td>
+          <td>左側欄 Projects 區 → 「<strong>+ New Project</strong>」</td>
+          <td><span class="tag tgold">🟡 第二</span></td>
+        </tr>
+        <tr>
+          <td>🤖 切換模型（Sonnet/Opus）</td>
+          <td><span class="tag tgold">E 輸入框右下角</span></td>
+          <td>對話輸入框右下角 →「<strong>Claude Sonnet 4.6 ▾</strong>」→ 下拉選擇</td>
+          <td><span class="tag tg">🟢 按需</span></td>
+        </tr>
+        <tr>
+          <td>🔍 Web Search 開關</td>
+          <td>輸入框下方工具列</td>
+          <td>輸入框正下方 →「<strong>Web Search</strong>」開關點擊</td>
+          <td><span class="tag tg">🟢 按需</span></td>
+        </tr>
+        <tr>
+          <td>✨ Artifacts 開關</td>
+          <td>輸入框下方工具列</td>
+          <td>輸入框正下方 →「<strong>Artifacts</strong>」開關點擊</td>
+          <td><span class="tag tg">🟢 按需</span></td>
+        </tr>
+        <tr>
+          <td>🎨 深色 / 淺色主題</td>
+          <td><span class="tag to">D 左下角頭像</span></td>
+          <td>頭像 → Settings → 左側「<strong>Appearance</strong>」→ 選主題</td>
+          <td><span class="tag tb">🔵 偏好</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">⚠️ 新手最常犯的 3 個錯誤</div>
+    <strong>① 跳過 Preferences 設定</strong>：不告訴 Claude 你是誰，它給的回答就像對陌生人說話，沒有針對性。<br>
+    <strong>② Settings 找不到設定項目</strong>：點進 Settings 後要再點左側分類選單（Profile / Memory / Connectors），不是直接在頁面上找。<br>
+    <strong>③ 把 Customize 當成在 Settings 裡</strong>：Skill 的管理在左上角「Customize」按鈕，<strong>不在 Settings 裡面</strong>，兩個是獨立入口。
+  </div>
+</section>
+
+<!-- ══════ S3: 流量管理 ══════ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-icon icon-gold">⛽</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Usage Control</div>
+      <h2>流量管理與使用限制</h2>
+    </div>
+  </div>
+
+  <div class="lead">Claude 有流量限制（像水池，用完要等補滿）。免費版每 6 小時重置；付費版每 4 小時重置。<strong>最重要的事：不要亂開「Extended Thinking（Opus）」</strong>，否則流量兩小時內就耗盡。</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>模式</th><th>消耗量</th><th>適合情境</th><th>建議</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Standard Thinking（標準）</strong></td>
+          <td><span class="tag tg">低消耗</span></td>
+          <td>日常分析、起草文件、Excel 公式、市場研究</td>
+          <td>日常使用，<strong>預設開啟即可</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Extended Thinking / Opus（延伸思考）</strong></td>
+          <td><span class="tag tr">重度消耗 🔥</span></td>
+          <td>極複雜策略規劃、深度研究（如 5 年產品路線圖）</td>
+          <td>⚠️ 用完記得立即關閉，勿在日常任務中開啟</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box">
+    <div class="wi">⚠️</div>
+    <div>
+      <strong>Brady 親身教訓：一次跑太多客戶，一週流量報銷</strong>
+      <p>嘗試一口氣讓 AI 分析 32 家客戶，跑到第 7 家就把整週流量耗盡。建議每批 2~3 家公司，分次執行。Skill 中資料量越大、圖表越複雜，消耗越快。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S3b: Prompt 撰寫技巧 ══════ -->
+<section class="section" id="s3b">
+  <div class="section-header">
+    <div class="section-icon icon-coral">✏️</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Prompt Engineering</div>
+      <h2>Prompt 撰寫技巧</h2>
+    </div>
+  </div>
+
+  <div class="lead">Prompt（提示詞）品質直接決定輸出品質。掌握以下公式，可減少 50% 以上的來回修改次數，讓 Claude 第一次就答到點。</div>
+
+  <h3>🏆 黃金公式：RCTF 架構</h3>
+  <div class="formula">
+    <em>R</em> Role（角色）
+    <span>+</span>
+    <em>C</em> Context（背景）
+    <span>+</span>
+    <em>T</em> Task（任務）
+    <span>+</span>
+    <em>F</em> Format（格式）
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>元素</th><th>說明</th><th>範例</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>R</strong> Role</td>
+          <td>告訴 Claude 扮演的角色</td>
+          <td>「你是一位資深外銷業務主管」</td>
+        </tr>
+        <tr>
+          <td><strong>C</strong> Context</td>
+          <td>提供背景資訊或限制條件</td>
+          <td>「我們是台灣製造業，主要客戶在歐美，適用當地認證規範」</td>
+        </tr>
+        <tr>
+          <td><strong>T</strong> Task</td>
+          <td>明確說明要完成的任務</td>
+          <td>「請起草一封針對德國採購商的報價跟進 Email」</td>
+        </tr>
+        <tr>
+          <td><strong>F</strong> Format</td>
+          <td>指定輸出格式與長度</td>
+          <td>「以 Email 格式，英文，200 字以內，語氣專業但友善」</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>⚡ 進階技巧</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>技巧名稱</th><th>做法</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>先提問再執行</td><td>加上「開始前，請先問我 3 個澄清問題」</td><td>避免 Claude 猜錯需求、做白工</td></tr>
+        <tr><td>給範例（Few-shot）</td><td>附上 1~2 個你喜歡的範例格式</td><td>輸出風格精準貼近期望</td></tr>
+        <tr><td>分步驟思考</td><td>加上「請一步一步分析」或「先列出考量點再給結論」</td><td>提高複雜問題準確率</td></tr>
+        <tr><td>給負面範例</td><td>說明「不要做 XXX」「避免 XXX 語氣或格式」</td><td>精準排除不要的輸出</td></tr>
+        <tr><td>迭代修改</td><td>「請保留架構，把語氣改得更正式」「把表格欄位改成 A、B、C」</td><td>漸進調整，不用重頭來</td></tr>
+        <tr><td>結論鐵則</td><td>指令結尾加「最後請給出明確建議或結論」</td><td>確保輸出有商業決策價值</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>✓ 好 Prompt vs. ✗ 差 Prompt</h3>
+  <div class="dodont">
+    <div class="do-box">
+      <h5>✓ 好的 Prompt 這樣寫</h5>
+      <ul>
+        <li>具體說明字數、格式、語氣要求</li>
+        <li>提供背景資料或附上相關檔案</li>
+        <li>一次只交辦一個清晰任務</li>
+        <li>說明預期使用情境（給誰看、用在哪）</li>
+        <li>對不滿意的回應，具體說出哪裡不對</li>
+        <li>加上「最後給出結論或建議」</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <h5>✗ 差的 Prompt 這樣寫</h5>
+      <ul>
+        <li>「幫我寫一份文件」（完全沒有說明）</li>
+        <li>一次問 5 個不同方向的問題</li>
+        <li>對 AI 的錯誤只說「不對、重來」</li>
+        <li>複製貼上大量不相關的背景資訊</li>
+        <li>期待 Claude 讀心術猜你要什麼</li>
+        <li>忘記指定語言、長度或輸出格式</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 一個立即可用的萬用 Prompt 框架</div>
+    「你是一位 <strong>[角色]</strong>。背景：<strong>[公司/情境說明]</strong>。任務：<strong>[具體要做什麼]</strong>。格式：<strong>[語言/格式/長度]</strong>。最後請給出明確的 <strong>[建議/結論/行動清單]</strong>。」
+  </div>
+</section>
+
+<!-- ══════ S4: Chat ══════ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-icon icon-blue">💬</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Chat</div>
+      <h2>Chat 聊天功能實戰運用</h2>
+    </div>
+  </div>
+
+  <div class="lead">Chat 是最低門檻、最通用的功能。免費版即可使用。最大秘訣是：<strong>在指令結尾加上「請產出 HTML 互動式報告」</strong>，原本一堆文字就會變成漂亮的視覺化儀表板。</div>
+
+  <h3>🌟 Chat 的黃金技巧：HTML 輸出法</h3>
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 Brady 強力推薦技巧</div>
+    一般問法：「分析這份資料」→ 輸出：落落長的純文字，難閱讀<br>
+    加 HTML：「分析這份資料，<strong>請產出 HTML 互動式報告</strong>」→ 輸出：一頁式網頁，含圖表、摘要卡片、可點擊篩選，直接分享給主管！
+  </div>
+
+  <h3>📌 鋼珠滑軌廠 Chat 實戰範例</h3>
+  <div class="prompt-grid">
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">🔍</span>
+        <strong>競品市場背景調查</strong>
+        <span class="tag tb">業務</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：認識德國新競品廠商</div>
+        <div class="pbox">請幫我分析德國滑軌製造商 [公司名稱]：
+1. 公司成立背景與主要市場
+2. 主力產品規格與定位
+3. 與我方（台灣中小型滑軌廠）的差異化
+4. 是否有合作或威脅風險
+請產出 HTML 互動式分析報告，最後給出明確結論：是否值得密切追蹤。</div>
+        <div class="presult">輸出：可視化競品分析頁面，直接轉給業務主管</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">📧</span>
+        <strong>英文開發信撰寫</strong>
+        <span class="tag tg">業務</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：開發美國家具廠採購商</div>
+        <div class="pbox">請幫我寫一封英文開發信：
+目標客戶：美國中型家具製造商的採購主管
+我方：台灣鋼珠滑軌工廠，主打靜音設計、承重 45kg，通過歐盟 REACH 認證
+信件目的：爭取樣品寄送機會
+語氣：專業但友善，不要太推銷腔
+字數：200字以內
+結尾加上 P.S. 提到我們可以提供客製化規格。</div>
+        <div class="presult">輸出：完整英文開發信，直接貼入 Email 發送</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple3);">
+        <span class="pi">📊</span>
+        <strong>Excel 公式除錯</strong>
+        <span class="tag tp">通用</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：報表出現 #REF! 錯誤（Brady 範例）</div>
+        <div class="pbox">我的 Excel 公式出現錯誤，請幫我找出問題並給出修正版：
+
+錯誤公式：=VLOOKUP(A2,Sheet2!A:C,4,FALSE)
+錯誤訊息：#REF!
+
+說明：我想從 Sheet2 的 A:C 欄找第 4 欄的值。</div>
+        <div class="presult">輸出：診斷問題（只有3欄卻取第4欄）+ 正確公式</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">📖</span>
+        <strong>技術文件摘要（讀書神器）</strong>
+        <span class="tag tgold">通用</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：快速了解新規格標準（Brady 範例）</div>
+        <div class="pbox">請幫我解析《歐盟家具滑軌承重測試標準 EN 15338》：
+1. 核心測試要求（重點摘要）
+2. 對台灣出口廠商的影響
+3. 我方需要準備的認證文件
+4. 批判視角：哪些條款有彈性空間？
+請產出 HTML 格式，方便存檔分享給研發團隊。</div>
+        <div class="presult">輸出：標準解析頁面，不用買原文書</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">🌐</span>
+        <strong>多語言翻譯（合約/報價單）</strong>
+        <span class="tag to">通用</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：收到德語報價單</div>
+        <div class="pbox">請翻譯以下德語報價段落為繁體中文：
+- 保留所有條款編號與規格數字
+- 技術術語保留德文並加()說明
+- 若有不確定的法律或技術用語，請標注⚠️
+
+[貼上德語原文]</div>
+        <div class="presult">輸出：中文譯文 + 關鍵術語對照</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--green3);">
+        <span class="pi">💡</span>
+        <strong>產品知識快速生成</strong>
+        <span class="tag tg">業務/研發</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：業務要去拜訪汽車廠客戶前急用</div>
+        <div class="pbox">請幫我整理「汽車座椅滑軌」的基礎知識：
+- 材質選用（鋼vs鋁合金）的優缺點
+- 汽車座椅滑軌 vs 家具滑軌的規格差異
+- 主要認證要求（如 FMVSS、ECE）
+- 台灣廠商進入汽車座椅市場的機會與門檻
+格式：簡報用條列式，讓非工程師也能看懂</div>
+        <div class="presult">輸出：業務拜訪用快速知識卡，30分鐘學完</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════ S5: Cowork ══════ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🖥️</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Cowork</div>
+      <h2>Cowork 電腦代理實戰運用</h2>
+    </div>
+  </div>
+
+  <div class="lead">Cowork 讓 Claude 離開網頁瀏覽器，成為直接進駐你電腦的實習生。不只回答問題，而是直接在你的電腦裡動手做事。需安裝桌面 App，付費方案才能使用。</div>
+
+  <h3>🔌 Cowork 可以連接的系統</h3>
+  <div class="conn-grid">
+    <div class="conn-card"><div class="ci">📁</div><div><strong>本機資料夾</strong><span>Desktop / 任何資料夾</span></div></div>
+    <div class="conn-card"><div class="ci">📊</div><div><strong>Microsoft Excel</strong><span>讀取 PI / 報表原始檔</span></div></div>
+    <div class="conn-card"><div class="ci">📧</div><div><strong>Office 365 / Gmail</strong><span>搜尋信件、撈 pending</span></div></div>
+    <div class="conn-card"><div class="ci">☁️</div><div><strong>Google Drive</strong><span>上傳同步檔案</span></div></div>
+    <div class="conn-card"><div class="ci">🌐</div><div><strong>Chrome 瀏覽器</strong><span>操作網頁表單</span></div></div>
+    <div class="conn-card"><div class="ci">📅</div><div><strong>Google Calendar</strong><span>查詢 / 整理行程</span></div></div>
+  </div>
+
+  <h3>📌 鋼珠滑軌廠 Cowork 實戰範例</h3>
+
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📂</span>
+      <strong>資料夾大掃除（Brady 實戰範例）</strong>
+      <span class="uh-tag"><span class="tag to">行政</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">凌亂收據整理</div>
+        <div class="usage-prompt">讀取桌面「出差單據_2026Q1」資料夾，刪除重複照片、依照地點與廠商分類，並重新命名（格式：日期_類別_廠商名稱）。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">滑軌樣品圖整理</div>
+        <div class="usage-prompt">讀取「Sample Photos」資料夾，依照圖片中的型號（如 46177）自動分類到對應子資料夾，無法辨識的移到「待確認」。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">月報自動彙整</div>
+        <div class="usage-prompt">讀取「/月報/2026」資料夾，把所有業務的 Excel 月報中的「出貨量」「新客戶數」「報價數」彙整成一份總表，並產出 HTML 摘要報告。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📊</span>
+      <strong>Excel 樞紐分析（Brady 實戰範例）</strong>
+      <span class="uh-tag"><span class="tag tb">業務/財務</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">客戶月營收分析</div>
+        <div class="usage-prompt">讀取「PI_Raw_Data_2026.xlsx」，幫我分析 CA00272 客戶每個月的出貨金額，使用 K 欄（原幣金額），並顯示對應的品項編號，產出樞紐分析結果。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">型號銷售排名</div>
+        <div class="usage-prompt">讀取同份 Excel，幫我算出過去 12 個月，各滑軌型號（46177 系列）的出貨量排行，Top 10 型號產出一份 HTML 圖表。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">公式錯誤修復</div>
+        <div class="usage-prompt">讀取「客戶資料卡_2026.xlsx」，找出所有顯示 #REF! 或 #N/A 的儲存格，分析原因並修復公式，修復後備份原檔。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📧</span>
+      <strong>前手交接 / 信件撈取（Brady 實戰範例）</strong>
+      <span class="uh-tag"><span class="tag tg">行政/業務</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">交接業務整理</div>
+        <div class="usage-prompt">在 Gmail 中，幫我找出過去 3 個月「ABC Trading」寄來的所有信件，整理出：尚未回覆的事項、已承諾的交期、下次跟進日期。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">客訴信件摘要</div>
+        <div class="usage-prompt">搜尋信箱中主旨含「complaint」「品質問題」「quality issue」的信件，整理成：客戶名稱、問題描述、處理狀態（已解決/待回覆）的清單。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="wi">🔒</div>
+    <div>
+      <strong>Cowork 安全提醒</strong>
+      <p>Cowork 執行刪除檔案、發送信件等不可逆操作前，<strong>一定會暫停並請你確認</strong>。建議只授權工作用資料夾，不要授權整顆硬碟。敏感資料（如薪資、合約）建議另建加密資料夾，不在授權範圍內。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S6: Skill ══════ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-icon icon-teal">🎯</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Skill System</div>
+      <h2>Skill 技能封裝系統</h2>
+    </div>
+  </div>
+
+  <div class="lead">Skill 是把重複使用的指令，打包成「一鍵啟動按鈕」。設定後，每次只要輸入觸發關鍵字，Claude 就自動套用所有背景設定與格式要求。<strong>好的 Skill 只需寫一次，可以用無數次。</strong></div>
+
+  <h3>🔬 Skill 的五大解剖元素（Brady 影片精華）</h3>
+  <div class="skill-anatomy">
+    <div class="skill-part">
+      <div class="sp-num" style="background:var(--blue);">1</div>
+      <strong>觸發關鍵字（Trigger）</strong>
+      <p>啟動 Skill 的暗號。如「分析公司」「起草報告」「市場研究」。要短、要唯一、好記憶。</p>
+    </div>
+    <div class="skill-part">
+      <div class="sp-num" style="background:var(--teal);">2</div>
+      <strong>角色與視角（Role Context）</strong>
+      <p>「我是鋼珠滑軌廠的業務，需要從外銷貿易商角度分析...」讓 AI 帶著職能濾鏡看問題。</p>
+    </div>
+    <div class="skill-part">
+      <div class="sp-num" style="background:var(--purple);">3</div>
+      <strong>規則與禁區（Constraints）</strong>
+      <p>明確說「不要做什麼」。如「不要自行猜測，只用真實數據」「不要給我通用建議」。</p>
+    </div>
+    <div class="skill-part">
+      <div class="sp-num" style="background:var(--coral);">4</div>
+      <strong>輸出格式（Output Format）</strong>
+      <p>強制要求輸出 HTML 互動式網頁或指定表格格式，讓每次輸出都長一樣，方便比較。</p>
+    </div>
+    <div class="skill-part">
+      <div class="sp-num" style="background:var(--gold);">5</div>
+      <strong>結論鐵則（Conclusion Mandate）</strong>
+      <p>「資料再詳盡，沒有結論就是廢紙」。強制 AI 在報告最上方給出可執行的決策建議。</p>
+    </div>
+    <div class="skill-part" style="border-style:dashed;">
+      <div class="sp-num" style="background:var(--green);">+</div>
+      <strong>封裝指令</strong>
+      <p>對話調整滿意後，輸入：「請幫我把這整個對話流程彙整並儲存成 Skill」，給一個觸發關鍵字即完成。</p>
+    </div>
+  </div>
+
+  <h3>🛠️ Skill 操作路徑</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>建立路徑：左下角頭像 → Customize → Skills → Create Skill</strong>
+        <p>可以從頭撰寫，也可上傳別人分享的 Skill 檔案（Upload）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>⚠️ 建議先在一般對話中測試 6~7 次再封裝</strong>
+        <p>Brady 重要提醒：不要第一天就儲存 Skill！不斷修改 Skill 會大量消耗珍貴流量。在普通對話框中反覆測試、微調，等輸出格式完全符合預期，再下達封裝指令。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>匯出分享：Customize → Skills → Download → 分享給同事</strong>
+        <p>同事直接 Upload 匯入，不需要重新設定。建議部門建立「共用 Skill 庫」，優化完成的 Skill 統一版本管理。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 鋼珠滑軌廠 Skill 建立範例</h3>
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">🏭</span>
+        <strong>潛在客戶分析 Skill</strong>
+        <span class="tag tg">業務</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">觸發關鍵字：「分析潛在客戶」</div>
+        <div class="pbox">你是台灣鋼珠滑軌廠的業務分析師。
+角色：以外銷貿易商視角評估目標客戶。
+任務：輸入公司名稱後，分析：
+(1)公司規模與主要業務
+(2)使用滑軌的可能應用場景
+(3)目前供應商推測與切入難度
+(4)開發優先順序（高/中/低）
+禁區：不得自行猜測財報數字。
+格式：HTML 互動式報告，結論放最上方。</div>
+        <div class="presult">使用方式：輸入「分析潛在客戶」→ 貼入公司名稱</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">📋</span>
+        <strong>報價單分析 Skill</strong>
+        <span class="tag tb">採購/業務</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">觸發關鍵字：「分析報價」</div>
+        <div class="pbox">你是台灣滑軌廠的採購分析師。
+任務：比較多份供應商/競品報價，輸出：
+(1)規格對比表（尺寸/材質/承重/認證）
+(2)單價與交期比較
+(3)隱藏成本提示（如運費/認證費）
+(4)明確的採購建議
+格式：表格為主，最後一段是採購建議。</div>
+        <div class="presult">使用方式：輸入「分析報價」→ 貼入報價內容或上傳 PDF</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple3);">
+        <span class="pi">🔬</span>
+        <strong>專利快速解析 Skill</strong>
+        <span class="tag tp">研發</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">觸發關鍵字：「解析專利」</div>
+        <div class="pbox">你是台灣滑軌廠的專利分析師。
+任務：分析輸入的專利（可貼入摘要或專利號）：
+(1)核心技術特徵（用白話說明）
+(2)保護範圍（Claims 解析）
+(3)對我方現有產品的侵權風險
+(4)可迴避設計方向建議
+禁區：不得假設我方產品規格，我會另行說明。
+格式：結構化條列，結論含風險等級（高/中/低）。</div>
+        <div class="presult">使用方式：輸入「解析專利」→ 貼入專利摘要</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S6b: Projects ══════ -->
+<section class="section" id="s6b">
+  <div class="section-header">
+    <div class="section-icon icon-blue">📂</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Projects</div>
+      <h2>Projects 專案功能</h2>
+    </div>
+  </div>
+
+  <div class="lead">Projects 是 Claude 的「專屬工作空間」，可設定常駐指令（Instructions）、上傳知識文件（Files），讓 Claude 在同一 Project 下的所有對話，都自動帶有你設定好的角色、規則與資料。<strong>設定一次，不用每次重新解釋背景。</strong></div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 Skill 與 Project 的差異</div>
+    <strong>Skill</strong> = 輸入觸發詞就啟動的「快捷指令」，跨任何對話通用。<br>
+    <strong>Project</strong> = 有自己知識庫與對話記錄的「專屬空間」，適合長期專案或特定客戶。<br>
+    兩者可以組合：在 Project 裡使用 Skill，效果加乘。
+  </div>
+
+  <h3>三大核心元素</h3>
+  <div class="info-grid">
+    <div class="icard"><span class="ii">📋</span><strong>Instructions（角色設定）</strong><p>設定 Claude 的角色、回應格式、語氣偏好。Project 內每次新對話自動套用，不需重複說明背景。</p></div>
+    <div class="icard"><span class="ii">📁</span><strong>Files（知識庫）</strong><p>上傳公司 SOP、型錄、合約、FAQ 等文件。Claude 回答時自動參照，每檔上限 30MB，付費版支援 RAG 語意搜尋。</p></div>
+    <div class="icard"><span class="ii">💬</span><strong>Chat History（對話記錄）</strong><p>同一 Project 下的所有對話集中管理，相關討論不會散落在不同視窗，隨時回查脈絡。</p></div>
+  </div>
+
+  <h3>建立 Project 步驟</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>左側欄 → 點擊「+ New Project」</strong>
+        <p>輸入 Project 名稱，建議以職能或客戶命名，例如：業務-歐洲市場、HR 招募、IT 資安政策。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>撰寫 Instructions（角色設定）</strong>
+        <p>告訴 Claude「你在這個 Project 的角色是什麼、任務範圍、回應格式偏好」。詳見下方 Instructions 範本。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>上傳 Files（知識文件）</strong>
+        <p>拖曳上傳型錄 PDF、SOP 文件、客戶資料等。可上傳多份，Claude 回答時會自動引用最相關的段落。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>在 Project 內新建對話，直接開始</strong>
+        <p>Claude 會自動套用 Instructions 與 Files 知識，不需每次說明背景。所有對話集中在 Project 內管理。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Instructions 撰寫範本（直接複製修改）</h3>
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">📦</span>
+        <strong>業務 / 客戶開發 Project</strong>
+        <span class="tag tb">業務部</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">Instructions 範本：</div>
+        <div class="pbox">你是[貴公司]的外銷業務助理。
+主要協助：客戶開發信撰寫、競品分析、展前準備、報價比較。
+回覆格式：繁體中文為主，對外信件用英文；分析類輸出優先用表格。
+注意：財報數字需標注「請自行確認最新資訊」。
+結論鐵則：每份分析最後必須給出「建議行動」。</div>
+        <div class="presult">上傳型錄 PDF、認證文件到 Files，讓 AI 隨時引用</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">👥</span>
+        <strong>HR / 行政 Project</strong>
+        <span class="tag tgold">人資 / 行政</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">Instructions 範本：</div>
+        <div class="pbox">你是[貴公司]HR 暨行政部門的專業助理。
+適用中華民國勞動基準法。
+協助：起草公文、面試題目、績效評估、員工通知、SOP 整理。
+回覆格式：繁體中文，條列式為主，正式語氣。
+注意：所有涉及法規內容需標注「請確認最新法規」。</div>
+        <div class="presult">上傳員工手冊、規章制度 PDF 到 Files</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">🔬</span>
+        <strong>研發 / 技術 Project</strong>
+        <span class="tag tg">研發部</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">Instructions 範本：</div>
+        <div class="pbox">你是[貴公司]研發部門的技術助理。
+協助：專利分析、技術文件整理、規格比較、認證準備。
+技術文件使用繁體中文搭配英文專有名詞。
+輸出格式：標題分層 + 條列式說明 + 注意事項區塊。
+結論：每次分析給出「技術風險等級」與「建議行動」。</div>
+        <div class="presult">上傳技術規範、認證文件、競品分析到 Files</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S6c: Artifacts ══════ -->
+<section class="section" id="s6c">
+  <div class="section-header">
+    <div class="section-icon icon-purple">✨</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Artifacts</div>
+      <h2>Artifacts 產出物功能</h2>
+    </div>
+  </div>
+
+  <div class="lead">Artifacts 是 Claude 生成的「可互動輸出物」，出現在對話右側的獨立視窗，支援即時編輯、版本切換與匯出下載。只要讓 Claude 生成超過一頁的文件或工具，就會自動觸發 Artifacts。</div>
+
+  <h3>Artifacts 五大類型</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>類型</th><th>格式</th><th>辦公室應用場景</th><th>匯出方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>📄 文字文件</strong></td>
+          <td>Markdown</td>
+          <td>公文、Email 範本、SOP、會議紀錄、產品說明書</td>
+          <td>複製 / 下載 .md</td>
+        </tr>
+        <tr>
+          <td><strong>📊 試算表 / 表格</strong></td>
+          <td>HTML 表格</td>
+          <td>採購比較表、薪資試算、資產盤點、專案追蹤表</td>
+          <td>複製貼入 Excel</td>
+        </tr>
+        <tr>
+          <td><strong>⚙️ 程式碼 / 腳本</strong></td>
+          <td>Python / VBA / JS</td>
+          <td>Excel Macro、自動化腳本、資料處理程式</td>
+          <td>下載 .py / .vba</td>
+        </tr>
+        <tr>
+          <td><strong>🌐 互動工具</strong></td>
+          <td>HTML + JS</td>
+          <td>報價計算器、費用估算工具、互動式核對清單</td>
+          <td>下載 .html 分享</td>
+        </tr>
+        <tr>
+          <td><strong>📈 圖表 / 圖形</strong></td>
+          <td>SVG / React</td>
+          <td>組織架構圖、流程圖、數據視覺化、比較圖</td>
+          <td>下載 .svg / 截圖</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>三個必學操作</h3>
+  <div class="info-grid">
+    <div class="icard"><span class="ii">✏️</span><strong>即時對話編輯</strong><p>Artifact 生成後，直接在對話框說「把第三段改成條列式」「把表格加一欄『負責人』」，修改即時反映在右側視窗。</p></div>
+    <div class="icard"><span class="ii">🔄</span><strong>版本歷史切換</strong><p>每次修改都自動存版本。右上角「版本選擇器」可隨時回到任一歷史版本，不怕改壞找不回來。</p></div>
+    <div class="icard"><span class="ii">📤</span><strong>一鍵匯出 / 分享</strong><p>點擊右上角「複製」或「下載」，HTML 類型可下載為獨立檔案直接分享；Markdown 可貼入 Word / Notion。</p></div>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 Brady 強力推薦：HTML 輸出法</div>
+    在任何指令結尾加上「<strong>請產出 HTML 互動式報告</strong>」，原本一堆純文字輸出就會變成帶有卡片、表格、色彩標示的漂亮單頁網頁。直接下載 .html 檔，用瀏覽器開啟即可分享給主管或客戶，不需要任何後製。
+  </div>
+
+  <div class="warn-box">
+    <div class="wi">💡</div>
+    <div>
+      <strong>Artifacts 觸發條件</strong>
+      <p>不是每次回應都會出現 Artifacts。當 Claude 生成「長度超過一頁」或「結構化的獨立文件（如表格、程式碼、HTML）」時，才會自動開啟右側 Artifacts 視窗。如果要強制觸發，在指令裡加上「請產出 HTML 格式」或「請製作一份可下載的文件」即可。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S7: Plugins ══════ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔌</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Connectors / Plugins</div>
+      <h2>Plugins 外部工具串接</h2>
+    </div>
+  </div>
+
+  <div class="lead">透過 Connectors（串接器），Claude 可以直接讀取你的 Gmail、Google Drive、Google Calendar 或 Office 365，讓 AI 助理正式獲得進入你辦公系統的「門禁卡」。</div>
+
+  <h3>⚙️ 設定路徑</h3>
+  <p style="font-size:15px;">左下角頭像 → <strong>Settings → Connectors</strong> → 選擇要授權的服務 → 點擊 Allow（授權）</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Connector</th><th>授權後可以做什麼</th><th>鋼珠滑軌廠實戰範例</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>📧 <strong>Gmail</strong></td>
+          <td>搜尋特定客戶信件、整理未回覆事項、草擬回信</td>
+          <td>「找出 ABC Inc. 過去兩個月的往來信件，列出所有尚未回覆的報價請求」</td>
+        </tr>
+        <tr>
+          <td>📁 <strong>Google Drive</strong></td>
+          <td>讀取 Drive 上的文件、彙整多份報表</td>
+          <td>「讀取 Drive 上的滑軌型錄 PDF，整理出所有型號的承重規格，輸出比較表」</td>
+        </tr>
+        <tr>
+          <td>📅 <strong>Google Calendar</strong></td>
+          <td>查詢行程、整理一週待辦、提醒事項</td>
+          <td>「整理我本週的所有客戶拜訪行程，並確認信箱中有沒有相關的未讀信件」</td>
+        </tr>
+        <tr>
+          <td>📊 <strong>Office 365</strong></td>
+          <td>讀取 SharePoint 上的 Excel / Word，同步行事曆</td>
+          <td>「讀取 SharePoint 上的庫存清單，找出目前庫存低於安全庫存量的型號」</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">🔗</span>
+      <strong>Connector 實戰指令範例</strong>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">交接業務盤點</div>
+        <div class="usage-prompt">（Project 中啟動 Gmail Connector）幫我撈出前任業務過去半年關於 [客戶名稱] 的所有往來信件，整理出：最近溝通了什麼、有哪些 pending 事項、下次跟進日期。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">每日行程整合</div>
+        <div class="usage-prompt">（Calendar + Gmail 同時串接）整理我今天的所有會議行程，並確認信箱裡有沒有跟它們相關的郵件，產出一份「今日準備清單」。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">展覽前客戶準備</div>
+        <div class="usage-prompt">我下週要去 [展覽名稱]，幫我搜尋過去一年所有預計拜訪客戶的往來信件，整理每家客戶的：上次聯繫話題、待跟進事項、可能感興趣的新型號。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-title">⚠️ 授權安全提醒</div>
+    授權 Connector 後，Claude 可以讀取但不會主動刪除或修改資料。執行「發送信件」「建立行事曆邀請」等動作前，Claude 一定會先顯示草稿並請你確認，不會自動送出。
+  </div>
+</section>
+
+<!-- ══════ S7b: 每日自動化 ══════ -->
+<section class="section" id="s7b">
+  <div class="section-header">
+    <div class="section-icon icon-coral">⚡</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Daily Automation</div>
+      <h2>每日自動化案例教學</h2>
+    </div>
+  </div>
+
+  <div class="lead">自動化的本質是：把「每天重複做的事」設定一次，之後每天只要按一個觸發詞（或開機就跑）。本章示範 6 個職能的具體自動化設計，涵蓋 Skill 封裝、Cowork 執行、Connectors 串接三種模式組合。</div>
+
+  <!-- ── 自動化工具選擇 ── -->
+  <h3>🛠️ 三種自動化模式怎麼選？</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>模式</th><th>工具組合</th><th>適合任務</th><th>觸發方式</th><th>需要的方案</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>A · 觸發詞啟動</strong></td>
+          <td>Skill 封裝</td>
+          <td>分析報告、起草文件、格式化輸出</td>
+          <td>每天手動輸入觸發關鍵字</td>
+          <td><span class="tag tb">Free 以上</span></td>
+        </tr>
+        <tr>
+          <td><strong>B · 讀本機檔案</strong></td>
+          <td>Cowork + Skill</td>
+          <td>讀 Excel 報表、整理資料夾、彙整多份文件</td>
+          <td>開啟桌面 App 後口語下指令</td>
+          <td><span class="tag to">Pro 以上</span></td>
+        </tr>
+        <tr>
+          <td><strong>C · 串接系統</strong></td>
+          <td>Cowork + Connectors</td>
+          <td>掃信箱、抓行事曆、讀 Google Drive</td>
+          <td>開啟 App 後一句話跨系統執行</td>
+          <td><span class="tag to">Pro + 授權</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── 自動化流程圖 ── -->
+  <h3>🔄 典型每日自動化流程</h3>
+  <div style="background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:20px 24px;margin:14px 0 28px;max-width:820px;box-shadow:0 2px 8px var(--shadow);">
+    <svg viewBox="0 0 780 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:780px;display:block;">
+      <!-- 節點1：觸發 -->
+      <rect x="10" y="20" width="110" height="66" rx="12" fill="#fff4cc" stroke="#e8c860" stroke-width="2"/>
+      <text x="65" y="46" font-size="18" text-anchor="middle">⏰</text>
+      <text x="65" y="62" font-size="9" fill="#3a3020" text-anchor="middle" font-family="sans-serif" font-weight="700">每天早上</text>
+      <text x="65" y="75" font-size="8.5" fill="#9a8c70" text-anchor="middle" font-family="sans-serif">輸入觸發關鍵字</text>
+      <!-- 箭頭 -->
+      <line x1="122" y1="53" x2="148" y2="53" stroke="#d4c4a8" stroke-width="2"/>
+      <polygon points="148,48 158,53 148,58" fill="#d4c4a8"/>
+
+      <!-- 節點2：Skill 讀取 -->
+      <rect x="160" y="20" width="110" height="66" rx="12" fill="#d4f0ea" stroke="#7ec8b8" stroke-width="2"/>
+      <text x="215" y="46" font-size="18" text-anchor="middle">🎯</text>
+      <text x="215" y="62" font-size="9" fill="#3a3020" text-anchor="middle" font-family="sans-serif" font-weight="700">Skill 自動套用</text>
+      <text x="215" y="75" font-size="8.5" fill="#9a8c70" text-anchor="middle" font-family="sans-serif">角色+規則+格式</text>
+      <!-- 箭頭 -->
+      <line x1="272" y1="53" x2="298" y2="53" stroke="#d4c4a8" stroke-width="2"/>
+      <polygon points="298,48 308,53 298,58" fill="#d4c4a8"/>
+
+      <!-- 節點3：資料讀取 -->
+      <rect x="310" y="20" width="110" height="66" rx="12" fill="#ede0ff" stroke="#c4a0e8" stroke-width="2"/>
+      <text x="365" y="46" font-size="18" text-anchor="middle">📂</text>
+      <text x="365" y="62" font-size="9" fill="#3a3020" text-anchor="middle" font-family="sans-serif" font-weight="700">Cowork 讀取</text>
+      <text x="365" y="75" font-size="8.5" fill="#9a8c70" text-anchor="middle" font-family="sans-serif">Excel / 信箱 / Drive</text>
+      <!-- 箭頭 -->
+      <line x1="422" y1="53" x2="448" y2="53" stroke="#d4c4a8" stroke-width="2"/>
+      <polygon points="448,48 458,53 448,58" fill="#d4c4a8"/>
+
+      <!-- 節點4：AI 處理 -->
+      <rect x="460" y="20" width="110" height="66" rx="12" fill="#fcd4c8" stroke="#e8735a" stroke-width="2"/>
+      <text x="515" y="46" font-size="18" text-anchor="middle">🤖</text>
+      <text x="515" y="62" font-size="9" fill="#3a3020" text-anchor="middle" font-family="sans-serif" font-weight="700">Claude 分析</text>
+      <text x="515" y="75" font-size="8.5" fill="#9a8c70" text-anchor="middle" font-family="sans-serif">整合 + 生成結論</text>
+      <!-- 箭頭 -->
+      <line x1="572" y1="53" x2="598" y2="53" stroke="#d4c4a8" stroke-width="2"/>
+      <polygon points="598,48 608,53 598,58" fill="#d4c4a8"/>
+
+      <!-- 節點5：輸出 -->
+      <rect x="610" y="20" width="160" height="66" rx="12" fill="#deeeff" stroke="#8ab8f0" stroke-width="2"/>
+      <text x="690" y="46" font-size="18" text-anchor="middle">📤</text>
+      <text x="690" y="62" font-size="9" fill="#3a3020" text-anchor="middle" font-family="sans-serif" font-weight="700">輸出結果</text>
+      <text x="690" y="75" font-size="8.5" fill="#9a8c70" text-anchor="middle" font-family="sans-serif">HTML報告 / 信件草稿 / Excel更新</text>
+    </svg>
+  </div>
+
+  <!-- ══ 業務部門 ══ -->
+  <h3>📈 業務部門 · 每日自動化案例</h3>
+
+  <!-- 案例1：每日市場情報 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">🌍</span>
+      <strong>案例 1：每日市場情報掃描</strong>
+      <span class="uh-tag"><span class="tag tg">模式 A · Skill</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">每天早上 5 分鐘了解：競品動態、目標市場新聞、客戶產業趨勢，不需要自己去各網站翻找。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🎯 Skill 設定<br><span style="font-size:11px;color:#9a8c70;">儲存為 Skill</span></div>
+        <div class="usage-prompt">你是一位外銷業務的市場情報分析師。
+任務：每日搜尋並彙整以下情報（啟用 Web Search）：
+① 目標市場（歐美）家具/辦公家具產業最新動態
+② 主要競品廠商（Hettich / Blum / Grass）近期新聞
+③ 原物料（鋼材/鋅）近一週價格趨勢
+④ 重要認證/法規最新異動（CE / REACH）
+
+格式：HTML 互動式每日簡報
+結構：摘要卡片（3 個重點）+ 詳細分析 + 本日行動建議
+觸發關鍵字：每日情報</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⚡ 每日執行</div>
+        <div class="usage-prompt">輸入：每日情報
+→ Claude 自動啟動 Skill，開啟 Web Search 掃描網路，約 2 分鐘產出 HTML 情報簡報</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">手動每天翻新聞：45 分鐘 → 自動化後：輸入 2 個字 + 等 2 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例2：潛力客戶批次分析 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">🎯</span>
+      <strong>案例 2：潛力客戶批次分析（展前準備）</strong>
+      <span class="uh-tag"><span class="tag tb">模式 B · Cowork + Skill</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">展覽前 1 週，把參展商名單 Excel 丟進去，讓 Claude 自動分析每家公司並產出優先拜訪清單。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">📂 事前準備</div>
+        <div class="usage-prompt">建立資料夾「/展覽準備/2026_德國展」
+放入：参展商名單.xlsx（欄位：公司名/國家/產品類別）</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ Cowork 指令</div>
+        <div class="usage-prompt">讀取「/展覽準備/2026_德國展/参展商名單.xlsx」，對每家公司：
+① 判斷是否為滑軌潛在用戶（家具/辦公/工業製造）
+② 搜尋公司規模與主要業務
+③ 評估開發優先級（A/B/C）
+
+輸出：
+- 更新原 Excel，新增「潛力等級」「業務推測」「建議話術關鍵字」三欄
+- 另產出 A 級客戶 HTML 拜訪準備卡
+
+⚠️ 注意：每批最多 5 家，避免流量耗盡</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">50 家參展商人工分析：2 天 → 分 10 批自動化執行：約 2 小時 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例3：展後跟進信自動生成 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📧</span>
+      <strong>案例 3：展後跟進信自動批次起草</strong>
+      <span class="uh-tag"><span class="tag tp">模式 C · Cowork + Gmail</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">展覽結束後 24 小時內，根據名片資料 + 展中備忘錄，自動為每位客戶起草個人化跟進信，不用一封一封手寫。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">📂 事前準備</div>
+        <div class="usage-prompt">在展覽中用手機備忘錄記下每位客戶的重點（如：Michael / ABC公司 / 對46177靜音款有興趣 / 要樣品）
+展後整理到「展覽備忘錄.txt」放到指定資料夾</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ Cowork 指令</div>
+        <div class="usage-prompt">讀取「/展覽備忘錄/2026_德國展.txt」，為每位客戶起草個人化英文跟進信：
+- 語氣：商務友善，不推銷腔
+- 提及展中的具體討論點
+- 明確說明下一步行動（我方會做什麼、預計時程）
+- 字數：每封 150~200 字
+
+全部起草完成後：
+① 產出 HTML 版本供我預覽與修改
+② 詢問我確認後，再用 Gmail 逐一送出（需逐一確認）</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">20 封個人化跟進信手寫：3 小時 → 自動起草 + 人工確認：30 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 行政部門 ══ -->
+  <h3>📋 行政部門 · 每日自動化案例</h3>
+
+  <!-- 案例4：每日行程 + 信件整合 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📅</span>
+      <strong>案例 4：每日行程 × 信件整合「今日準備清單」</strong>
+      <span class="uh-tag"><span class="tag tp">模式 C · Connectors（Calendar + Gmail）</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">每天早上開啟電腦後第一件事：一句話產出「今日作戰簡報」—— 今天有哪些會議、哪些信件要回、哪些 deadline 快到了。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🔌 前置設定</div>
+        <div class="usage-prompt">Settings → Connectors → 授權 Google Calendar + Gmail（一次性設定）</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⚡ 每日指令<br><span style="font-size:11px;color:#9a8c70;">存成 Skill</span></div>
+        <div class="usage-prompt">（Skill 觸發詞：今日簡報）
+
+讀取我的 Google Calendar 今日行程 + 本週剩餘行程
+同時搜尋 Gmail 收件匣中：
+① 24 小時內未回覆的信件
+② 主旨含「urgent / 緊急 / 報價 / deadline」的信件
+
+整合輸出「今日作戰簡報」：
+- 今日會議列表（含會前需準備事項）
+- 待回覆優先清單（高/中/低）
+- 本週即將到期的承諾事項
+
+格式：HTML 簡報，可在瀏覽器直接閱讀</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">手動整理今日待辦：20 分鐘 → 輸入觸發詞：等待 90 秒 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例5：會議記錄自動整理 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">🎙️</span>
+      <strong>案例 5：會議錄音 → 會議記錄自動化</strong>
+      <span class="uh-tag"><span class="tag tg">模式 B · Cowork + Skill</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">會議結束後，把錄音轉成的逐字稿（.txt）丟到指定資料夾，Claude 自動整理成標準格式會議記錄並草擬發送給與會者的信件。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🎯 Skill 設定<br><span style="font-size:11px;color:#9a8c70;">觸發詞：整理會議</span></div>
+        <div class="usage-prompt">你是會議記錄專員。
+任務：讀取指定路徑的逐字稿檔案，整理成：
+① 會議摘要（100 字以內）
+② 決議事項（負責人 / 截止日 / 具體行動）
+③ 待確認事項（列出問題與需確認對象）
+④ 下次會議預計議題
+
+同時起草一封寄給所有與會者的「會議記錄確認信」草稿（繁體中文）。
+格式：會議記錄用 HTML，信件草稿用純文字方便複製。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ Cowork 指令</div>
+        <div class="usage-prompt">整理會議
+讀取「/會議記錄/今日/逐字稿.txt」，執行 Skill 設定的整理流程。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">手動整理 1 小時會議逐字稿：60 分鐘 → 自動化：輸入指令 + 等 3 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 主管 ══ -->
+  <h3>👔 主管 · 每週自動化案例</h3>
+
+  <!-- 案例6：每週業績彙整 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📊</span>
+      <strong>案例 6：每週業績報表自動彙整 → 主管版 Dashboard</strong>
+      <span class="uh-tag"><span class="tag tb">模式 B · Cowork</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">每週一早上，讓 Claude 自動讀取各業務的 Excel 週報，彙整成一份含圖表的主管決策儀表板，不用等秘書人工整理。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">📂 事前規範</div>
+        <div class="usage-prompt">統一規定各業務的週報 Excel 固定放在：
+「/業績週報/YYYY-WW/[姓名]_週報.xlsx」
+固定欄位：出貨金額 / 新客戶拜訪數 / 報價數量 / 成交數 / 備註</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ Cowork 指令<br><span style="font-size:11px;color:#9a8c70;">每週一執行</span></div>
+        <div class="usage-prompt">讀取「/業績週報/本週」資料夾內所有 Excel 檔案，彙整出：
+① 全體業務出貨金額排名（含達成率）
+② Top 3 / 需關注（後 3 名）業務分析
+③ 本週新客戶 / 報價 / 成交漏斗圖
+④ 與上週相比的變動趨勢
+
+輸出：HTML 互動式儀表板（含圖表）
+結尾：給主管的 3 點決策建議（哪些人需要支援 / 哪些客戶需要跟進）
+儲存到「/業績週報/主管Dashboard/第XX週.html」</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">秘書手動彙整 10 人週報：90 分鐘 → Cowork 自動執行：約 5 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 研發部門 ══ -->
+  <h3>🔬 研發部門 · 定期自動化案例</h3>
+
+  <!-- 案例7：競品專利監控 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📜</span>
+      <strong>案例 7：每週競品專利異動掃描</strong>
+      <span class="uh-tag"><span class="tag tg">模式 A · Skill + Web Search</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">每週五下午掃描主要競品廠商是否有新公開專利，及時發現技術動態，避免被動得知。</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">🎯 Skill 設定<br><span style="font-size:11px;color:#9a8c70;">觸發詞：專利掃描</span></div>
+        <div class="usage-prompt">你是專利情報分析師（啟用 Web Search）。
+每週任務：搜尋以下廠商最近 7 天的新專利公告：
+- Hettich（德國）
+- Blum（奧地利）
+- Grass（奧地利）
+- King Slide（台灣，川湖）
+
+分析每件新專利：
+① 核心技術特徵（白話說明）
+② 與我方現有產品的潛在重疊風險
+③ 風險等級（🔴 高 / 🟡 中 / 🟢 低）
+
+格式：HTML 週報，高風險項目置頂顯示</div>
+      </div>
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">手動查各廠商專利資料庫：2 小時 → 觸發詞啟動：等 3~5 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 內部講師 ══ -->
+  <h3>🎓 內部講師 · 自動化案例</h3>
+
+  <!-- 案例8：教材批量更新 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📘</span>
+      <strong>案例 8：師傅口述 → 標準 SOP 教材自動化</strong>
+      <span class="uh-tag"><span class="tag tg">模式 B · Cowork + Skill</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">把資深師傅的口述錄音，自動轉成格式統一的標準 SOP 教材，不需要講師逐字打字整理。適合每次做完新工序示範或年度知識盤點時使用。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">📂 事前準備<br><span style="font-size:11px;color:#9a8c70;">一次性設定</span></div>
+        <div class="usage-prompt">① 在電腦建立統一資料夾：「/教材製作/錄音逐字稿/」
+② 錄音完成後，用手機或電腦的轉錄工具（如 Windows「語音轉文字」或 iPhone 備忘錄錄音）產生逐字稿 .txt 檔
+③ 將逐字稿存入上述資料夾，統一命名格式：「日期_主題_師傅姓名.txt」，例如：「20260415_滑軌組裝檢查_王師傅.txt」</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🎯 步驟一：建立 Skill<br><span style="font-size:11px;color:#9a8c70;">只需設定一次</span></div>
+        <div class="usage-prompt">【進入路徑】：左上角「Customize（自訂）」→ 點選「Skills（技能）」→ 點「Create Skill（建立技能）」
+
+【貼入以下 Skill 內容，觸發詞設為：整理教材】
+
+---
+你是一位工廠內部訓練的教材設計師，專門將資深師傅的口述整理成新人可讀的 SOP 文件。
+
+任務：讀取指定逐字稿，整理成標準教材格式：
+1. 作業名稱與版次（自動生成，格式：SOP-[主題]-v1.0）
+2. 適用範圍（機型 / 工序 / 適用人員）
+3. 所需工具與材料清單（條列式）
+4. 逐步操作程序（每步驟含注意事項與合格標準）
+5. 常見錯誤與排除方法
+6. 快速核對 Checklist（10 項以內，新人自主確認用）
+
+語言：繁體中文，用語淺白，新人也能看懂
+格式：HTML 格式，可直接印製或在培訓教室投影
+---
+
+【完成後點選「Save（儲存）」】</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ 步驟二：Cowork 執行<br><span style="font-size:11px;color:#9a8c70;">每次有新錄音時執行</span></div>
+        <div class="usage-prompt">① 開啟 Claude 桌面 App（Cowork 模式）
+② 在對話框輸入以下指令：
+
+整理教材
+讀取「/教材製作/錄音逐字稿/[今日新增的檔案名稱].txt」，依照 Skill 設定產出標準 SOP 教材，儲存到「/教材製作/完成教材/」資料夾。
+
+③ Claude 會先列出執行計畫，確認後按「Allow（允許）」開始執行
+④ 約 3~5 分鐘後，完成的 HTML 教材出現在指定資料夾，用瀏覽器開啟確認無誤後即可使用</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">💬 步驟三：Chat 微調<br><span style="font-size:11px;color:#9a8c70;">輸出有問題時</span></div>
+        <div class="usage-prompt">若部分步驟說明不夠清楚，在 Chat 對話框中直接說：
+「第三步的操作說明太簡短，請根據逐字稿原文補充細節」
+「把 Checklist 改成表格格式，加一欄『師傅簽認』」
+Claude 會在右側 Artifacts 視窗即時修改，滿意後再下載。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">講師手動整理 1 份 SOP：2~3 小時 → 自動化後：等待 5 分鐘 + 確認 10 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例9：培訓測驗題庫自動生成 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">🧪</span>
+      <strong>案例 9：培訓課程 → 測驗題庫自動生成</strong>
+      <span class="uh-tag"><span class="tag tb">模式 A · Skill + Chat</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">每次完成新課程教材後，自動依內容生成選擇題 + 情境判斷題，省去講師逐一出題的時間。題目難易度分級，可直接用於新人測驗或年度複訓。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🎯 步驟一：建立 Skill<br><span style="font-size:11px;color:#9a8c70;">觸發詞：出題</span></div>
+        <div class="usage-prompt">【進入路徑】：左上角「Customize（自訂）」→「Skills（技能）」→「Create Skill（建立技能）」
+
+【貼入以下 Skill 內容】
+
+---
+你是工廠內部培訓的出題專員，根據提供的教材內容自動生成測驗題庫。
+
+任務：依照以下格式出題：
+【基礎題】：10 題選擇題（4 選 1），測驗基本知識理解，新人必答
+【應用題】：5 題情境判斷題（描述現場狀況，問「應該怎麼做」），選 3 題
+【挑戰題】：3 題開放問答，適合進階複訓使用
+
+每題附上：標準答案 + 解析說明（對應到教材哪個段落）
+格式：Word 可貼用的純文字格式 + HTML 互動版（含計分功能）
+---
+
+【完成後點選「Save（儲存）」】</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">💬 步驟二：Chat 執行<br><span style="font-size:11px;color:#9a8c70;">每次有新教材時執行</span></div>
+        <div class="usage-prompt">① 開啟 claude.ai，點左上角「New Chat（新對話）」
+② 上傳剛完成的教材 PDF 或貼入教材文字
+③ 輸入觸發詞：
+
+出題
+請根據以上教材內容，產生完整測驗題庫。
+
+④ Claude 在右側 Artifacts 視窗產出題庫，右上角點「Download（下載）」儲存 HTML 版
+⑤ 純文字版直接複製貼入 Word，調整格式後印製</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">講師手動設計 18 題題庫：1.5 小時 → 自動生成：等待 2 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 採購部門 ══ -->
+  <h3>🛒 採購部門 · 自動化案例</h3>
+
+  <!-- 案例10：報價單彙整比較 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📋</span>
+      <strong>案例 10：多份報價單 → 自動彙整比較表</strong>
+      <span class="uh-tag"><span class="tag tgold">模式 B · Cowork + Skill</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">收到 3~5 家供應商報價後，不用人工一張一張比較，讓 Claude 自動讀取各份 PDF/Excel，整合成一張標準比較表，並標示出最低價、最佳交期、隱藏費用注意事項。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">📂 事前準備<br><span style="font-size:11px;color:#9a8c70;">一次性設定</span></div>
+        <div class="usage-prompt">① 建立資料夾：「/採購比價/[品項名稱]/[詢價日期]/」，例如：「/採購比價/鋼珠_6mm/20260415/」
+② 把各供應商報價單（PDF 或 Excel）存入該資料夾，統一命名：「供應商名稱_報價.pdf」</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🎯 步驟一：建立 Skill<br><span style="font-size:11px;color:#9a8c70;">觸發詞：比較報價</span></div>
+        <div class="usage-prompt">【進入路徑】：左上角「Customize（自訂）」→「Skills（技能）」→「Create Skill（建立技能）」
+
+【貼入以下 Skill 內容】
+
+---
+你是台灣鋼珠滑軌廠的採購分析師，擅長比較多家供應商報價並找出最佳採購方案。
+
+任務：讀取指定資料夾中所有報價文件，產出：
+① 規格對比表（材質 / 尺寸 / 承重 / 表面處理 / 認證）
+② 價格比較（含單價 / 最小訂量 / 階梯報價）
+③ 交期比較（含正常交期 / 急單可否 / 備貨能力）
+④ 隱藏成本提示（模具費 / 運費 / 認證費 / 付款條件差異）
+⑤ 明確採購建議：標示「推薦選擇」並說明理由
+
+禁區：不得自行推測未寫明的規格，請標注「請向供應商確認」
+格式：HTML 互動式比較報告，最後給出採購建議結論
+---
+
+【完成後點選「Save（儲存）」】</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ 步驟二：Cowork 執行<br><span style="font-size:11px;color:#9a8c70;">收齊報價後執行</span></div>
+        <div class="usage-prompt">① 開啟 Claude 桌面 App（Cowork 模式）
+② 在對話框輸入：
+
+比較報價
+讀取「/採購比價/鋼珠_6mm/20260415/」資料夾內所有報價文件，依照 Skill 設定產出比較報告，儲存到同一資料夾。
+
+③ Claude 列出計畫後點「Allow（允許）」，約 3~5 分鐘完成
+④ 用瀏覽器開啟 HTML 報告，確認後直接寄給主管或採購會議使用</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">💬 步驟三：Chat 追問<br><span style="font-size:11px;color:#9a8c70;">需要深入分析時</span></div>
+        <div class="usage-prompt">看完比較報告若有疑問，直接在 Chat 對話框追問：
+「A 廠的隱藏成本是什麼意思？展開說明」
+「假設年採購量 50 萬顆，哪家廠商總成本最低？算給我看」
+「把這份比較報告改成 Word 可以貼的格式」</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">採購員手動整理 5 家報價比較表：2 小時 → 自動化：等待 5 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例11：供應商評估 + 寄詢價信 -->
+  <div class="usage-section">
+    <div class="usage-head">
+      <span class="uh-icon">📧</span>
+      <strong>案例 11：詢價 Email 批量起草 → 一次寄出多家供應商</strong>
+      <span class="uh-tag"><span class="tag tb">模式 C · Cowork + Gmail</span></span>
+    </div>
+    <div class="usage-body">
+      <div class="usage-row">
+        <div class="usage-scene">📌 目的</div>
+        <div class="usage-prompt">需要詢價時，不用一封一封寫信。把供應商清單與詢價規格貼給 Claude，自動為每家廠商起草個人化詢價信，確認後一鍵透過 Gmail 發送。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🔌 前置設定<br><span style="font-size:11px;color:#9a8c70;">一次性授權</span></div>
+        <div class="usage-prompt">左下角頭像點擊 →「Settings（設定）」→ 左側選「Connectors（串接）」→ 找到「Gmail」→ 點「Connect（連接）」→ 完成 Google 帳號授權
+
+完成後 Claude 即可代你起草並（經你確認後）發送信件。</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">💬 步驟一：Chat 起草<br><span style="font-size:11px;color:#9a8c70;">在 Chat 中執行</span></div>
+        <div class="usage-prompt">① 開啟 claude.ai，點左上角「New Chat（新對話）」
+② 在對話框輸入以下指令（貼入供應商資料）：
+
+請為以下 4 家供應商，各起草一封英文詢價信：
+
+我方需求：
+- 品項：6mm 鋼珠，表面電鍍鋅
+- 預計年採購量：50 萬顆
+- 需要提供：單價（階梯報價）、最小訂量、交期、認證（ROHS）
+
+供應商清單：
+A 廠 / 聯絡人：John / 信箱：john@afactory.com
+B 廠 / 聯絡人：李先生 / 信箱：sales@bfactory.com.tw
+C 廠 / 聯絡人：Kevin / 信箱：kevin@cfactory.com
+D 廠 / 聯絡人：王經理 / 信箱：wang@dfactory.com.tw
+
+語氣：專業、不推銷腔
+格式：英文信（對外商）或中文信（對台廠），依供應商自動判斷
+
+③ Claude 在右側 Artifacts 視窗顯示 4 封草稿，逐一確認內容無誤</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">🖥️ 步驟二：Cowork 發信<br><span style="font-size:11px;color:#9a8c70;">確認草稿後執行</span></div>
+        <div class="usage-prompt">① 草稿確認完畢後，在對話框說：
+「請透過 Gmail 將以上 4 封信分別寄出，每封寄出前先讓我確認」
+
+② Claude 會逐封顯示收件人 + 信件預覽，你點「Allow（允許）」才會送出
+③ ⚠️ 每封都要逐一確認，不要一次全部同意，避免誤寄</div>
+      </div>
+
+      <div class="usage-row">
+        <div class="usage-scene">⏱️ 節省時間</div>
+        <div class="usage-prompt">採購員手寫 4 封詢價信：60 分鐘 → 自動起草 + 逐封確認：15 分鐘 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 自動化注意事項 ── -->
+  <h3>⚠️ 自動化設計的 4 個關鍵原則</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>原則</th><th>說明</th><th>違反的後果</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>🔒 <strong>機密資料不出公司</strong></td>
+          <td>使用 Connectors 串接信箱時，不要讓 Claude 把客戶資料彙整後寄出到外部信箱；Claude 發信前一定會請你確認，不要盲目按確認</td>
+          <td>資料外洩、客戶信任危機</td>
+        </tr>
+        <tr>
+          <td>⛽ <strong>批次控制流量</strong></td>
+          <td>分析客戶 / 掃描專利時，每次最多 3~5 筆，分批執行。一次跑太多會把流量耗盡（Brady 親身教訓）</td>
+          <td>當天流量報銷，後續任務無法執行</td>
+        </tr>
+        <tr>
+          <td>👁️ <strong>人工確認關卡</strong></td>
+          <td>所有「發送信件」「修改 / 刪除檔案」等不可逆操作，Claude 一定會暫停等你確認。養成習慣：<strong>不要盲目按確認</strong>，先看清楚再送出</td>
+          <td>誤發信件、誤刪資料</td>
+        </tr>
+        <tr>
+          <td>📁 <strong>資料夾命名統一</strong></td>
+          <td>自動化依賴固定的資料夾路徑與檔名規則。如果每個人的檔案放不同地方、名稱不一致，Cowork 找不到資料就失效</td>
+          <td>自動化指令報錯、需要手動重設路徑</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 自動化的最佳起步策略</div>
+    不要一開始就設計複雜的全自動流程。建議順序：<br>
+    <strong>①</strong> 先找到你每天「最讓你煩」的重複任務（通常是整理報表或寫跟進信）<br>
+    <strong>②</strong> 在 Chat 裡手動測試 5~6 次，確認輸出格式滿意<br>
+    <strong>③</strong> 把指令封裝成 Skill，加上觸發詞<br>
+    <strong>④</strong> 若任務涉及讀取本機檔案，再升級用 Cowork 搭配執行<br>
+    <strong>⑤</strong> 每個月回顧一次 Skill，看有沒有需要更新的地方
+  </div>
+</section>
+
+<!-- ══════ S8: 業務 ══════ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-icon icon-coral">📈</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Sales</div>
+      <h2>業務人員 · 市場開發應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--coral3);">🤝</div>
+    <div>
+      <strong>適用對象：業務、市場開發、客服</strong>
+      <p>主要場景：外銷客戶開發、市場研究、報價比較、展前準備、客訴處理、競品分析</p>
+    </div>
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">🗺️</span>
+        <strong>目標市場研究</strong>
+        <span class="tag to">市場研究</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：評估進入波蘭市場可行性</div>
+        <div class="pbox">請幫我研究「波蘭家具製造業」市場：
+1. 市場規模與主要製造商（Top 10）
+2. 目前從台灣/亞洲進口的滑軌比例
+3. 主要認證要求（CE 以外）
+4. 波蘭廠商的採購決策週期
+5. 建議市場切入策略
+請產出 HTML 互動式市場調查報告，最後給出「值得投入資源的優先度」評分（1~10）。</div>
+        <div class="presult">輸出：完整市場研究報告 + 進入建議</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">🎯</span>
+        <strong>客戶開發清單篩選</strong>
+        <span class="tag tg">客戶開發</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：從展覽名單中篩選潛力客戶</div>
+        <div class="pbox">以下是 [展覽名稱] 的 50 家參展商名單：
+[貼入公司名單]
+
+請幫我篩選出：
+- 可能使用滑軌的公司（家具/廚具/辦公/工業）
+- 排除純貿易商或服務業
+- 按「開發潛力」分成 A/B/C 三級
+格式：表格（公司名/國家/產品推測/潛力等級）</div>
+        <div class="presult">輸出：篩選後的目標客戶分級清單</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">💌</span>
+        <strong>展後跟進信件</strong>
+        <span class="tag tb">客戶維繫</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：展覽後 3 天內的跟進信</div>
+        <div class="pbox">請幫我起草一封展後跟進 Email：
+客戶：德國 [客戶名]，採購主管 Michael
+展覽名稱：[展覽]
+會面重點：對方對靜音款 46177 有興趣，需要 10 萬顆/年的供應能力確認
+我方承諾：3 個工作天內提供樣品寄送報價
+
+語氣：商務友善，不要太急切
+語言：英文
+長度：200字以內</div>
+        <div class="presult">輸出：展後跟進信，維持客戶熱度</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple3);">
+        <span class="pi">📣</span>
+        <strong>客訴處理草稿</strong>
+        <span class="tag tp">客訴</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：收到品質異常客訴</div>
+        <div class="pbox">請幫我起草一封客訴回覆信（英文）：
+客訴內容：500 pcs 46177 滑軌，收到後發現有 23 pcs 鍍鋅不均勻
+客戶要求：退貨或全額賠償
+我方立場：願意補發 23 pcs，但需要客戶提供照片並退回瑕疵品
+
+目標：維持客戶關係、不完全接受責任
+語氣：誠懇道歉但邊界清晰</div>
+        <div class="presult">輸出：專業客訴回覆信，保住客戶又守住立場</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S9: 研發 ══════ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-icon icon-teal">🔬</div>
+    <div class="section-title-wrap">
+      <div class="section-label">R&D</div>
+      <h2>研發人員 · 專利作業應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--teal3);">⚙️</div>
+    <div>
+      <strong>適用對象：研發工程師、品保、技術主管</strong>
+      <p>主要場景：專利調查、技術文件整理、規格比較、認證準備、改善提案</p>
+    </div>
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">📜</span>
+        <strong>競品專利地圖調查</strong>
+        <span class="tag tg">專利研究</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：評估靜音技術的專利風險</div>
+        <div class="pbox">請幫我分析「抽屜靜音滑軌機構」的專利概況：
+1. 主要技術方向（軟關閉/緩衝/阻尼機構）
+2. 主要專利持有人（廠牌與國家）
+3. 常見 Claims 結構（保護範圍特徵）
+4. 對台灣廠商設計時需注意的侵權風險
+5. 可差異化的設計方向建議
+
+注意：以白話文解釋，讓非法務人員也看得懂。
+格式：結構化條列 + 表格，最後給風險等級摘要。</div>
+        <div class="presult">輸出：技術/法務雙語版專利分析報告</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">📝</span>
+        <strong>專利申請前技術交底</strong>
+        <span class="tag tb">專利作業</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：協助工程師整理發明說明</div>
+        <div class="pbox">請協助我整理以下技術特徵，準備提交給專利事務所：
+
+我們的新設計：[工程師描述的白話文設計概念]
+解決的問題：傳統滑軌在全拉出時有卡頓感
+技術手段：在軌道末端加入 X 機構
+效果：讓末段 50mm 的摩擦力下降 40%
+
+請幫我：
+1. 整理成「技術交底書」格式
+2. 提出可能的 Claim 方向（獨立項/附屬項）
+3. 指出還需要補充的資料</div>
+        <div class="presult">輸出：專利事務所可用的技術交底初稿</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">🏆</span>
+        <strong>認證文件準備清單</strong>
+        <span class="tag tgold">認證</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：準備進入歐盟市場認證</div>
+        <div class="pbox">請幫我整理「家具用鋼珠滑軌」要取得以下認證的準備文件清單：
+- CE 標誌（含 EN 15338 耐久性測試）
+- REACH 規範（材質申報）
+
+格式：表格（認證名稱 / 需要的文件 / 負責單位 / 預估時程 / 注意事項）
+另外請說明：台灣廠商申請這兩個認證的大概費用範圍（附「⚠️ 請向認證機構確認最新費用」）</div>
+        <div class="presult">輸出：認證準備清單 + 負責人分配表</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">📐</span>
+        <strong>規格比較表製作</strong>
+        <span class="tag to">研發</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：新品開發前的競品規格盤點</div>
+        <div class="pbox">請幫我製作「中型家具用鋼珠滑軌（行程 350-500mm）」競品規格比較表：
+廠牌：Hettich / Blum / Grass / 我方現有產品
+比較項目：
+- 承重等級（靜/動態）
+- 軟關閉機構形式
+- 材質厚度
+- 安裝孔距規格
+- 建議零售價區間
+格式：表格 + 我方產品的優缺分析結論</div>
+        <div class="presult">輸出：競品規格差異分析表 + 設計方向建議</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S10: 行政 ══════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-icon icon-gold">📋</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Administration</div>
+      <h2>行政人員 · 會議管理應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--gold3);">📝</div>
+    <div>
+      <strong>適用對象：行政、人資、秘書、總務</strong>
+      <p>主要場景：會議追蹤、公文起草、出差申請、入職流程、活動籌辦</p>
+    </div>
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">📋</span>
+        <strong>會議記錄整理</strong>
+        <span class="tag tgold">會議管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：主管會議後整理逐字稿</div>
+        <div class="pbox">以下是今天業務主管會議的錄音逐字稿，請幫我整理成標準會議記錄格式：
+
+1. 會議摘要（100字以內）
+2. 決議事項（含負責人、截止日期）
+3. 待確認事項（無法在會中決定的）
+4. 下次會議預計討論議題
+5. 行動清單（Action Items）
+
+[貼上逐字稿]</div>
+        <div class="presult">輸出：完整會議記錄，直接寄送給與會者</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">⏰</span>
+        <strong>待辦追蹤清單</strong>
+        <span class="tag tg">追蹤管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：追蹤上週會議決議執行狀況</div>
+        <div class="pbox">以下是上週 5 場會議的決議事項：
+[貼入各會議的 Action Items]
+
+請幫我：
+1. 整理成一張統一追蹤表（負責人/截止日/目前狀態）
+2. 標示出今天已逾期的項目（用⚠️）
+3. 整理出本週還有哪些需要催辦的事項
+格式：表格 + 催辦提醒 Email 草稿</div>
+        <div class="presult">輸出：跨會議統一追蹤表 + 催辦信草稿</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">✈️</span>
+        <strong>出差費用報銷整理</strong>
+        <span class="tag tb">總務</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：Cowork 搭配使用</div>
+        <div class="pbox">（Cowork 模式）
+讀取桌面「德國出差_2026Q2」資料夾：
+1. 辨識所有收據照片中的金額與幣別
+2. 按「機票/住宿/餐費/交通」分類
+3. 換算成新台幣（匯率請用當日匯率估算）
+4. 產出出差費用申請表（Excel 格式）
+5. 標注有疑問的收據（金額模糊/類別不清）</div>
+        <div class="presult">輸出：完整出差費用申請表，省下 2 小時整理時間</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">👋</span>
+        <strong>新人入職 Checklist</strong>
+        <span class="tag to">人資</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：業務新人報到流程</div>
+        <div class="pbox">請製作「業務助理新進員工入職 Checklist」：
+涵蓋：文件作業、IT 帳號開通、客戶系統權限、
+      產品基礎培訓、業務 SOP 閱讀、主管介紹
+格式：表格（事項/負責單位/完成期限/確認簽名）
+另外補充：
+- 第一週每日重點目標
+- 第一個月學習路線圖</div>
+        <div class="presult">輸出：完整入職 SOP + 30 天學習計畫</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S11: 主管 ══════ -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <div class="section-icon icon-purple">👔</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Management</div>
+      <h2>主管 · 決策分析應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--purple3);">📊</div>
+    <div>
+      <strong>適用對象：部門主管、高階管理、董事長</strong>
+      <p>主要場景：財報分析、部門統整、策略規劃、人員績效、供應商評估</p>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <div class="callout-title">💡 主管使用黃金原則</div>
+    永遠要求「結論在前，數據在後」。在指令結尾加上：「請以決策者角度，先給出建議方向，再用數據支撐。」才能快速抓到重點，不用從一堆數字中自己推論。
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple3);">
+        <span class="pi">📉</span>
+        <strong>季度業績分析報告</strong>
+        <span class="tag tp">財報分析</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：上傳 Q2 業績 Excel</div>
+        <div class="pbox">以下是 2026 Q2 各業務人員的業績數據：
+[上傳 Excel 或貼入數據]
+
+請幫我產出主管簡報用分析：
+1. 整體達成率 vs 目標
+2. Top 3 / Bottom 3 業務員分析（含可能原因推測）
+3. 重點客戶群的貢獻度變化
+4. 下季重點行動建議
+格式：HTML 互動式儀表板，結論放最上方。</div>
+        <div class="presult">輸出：可直接在主管會議展示的業績看板</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">🏭</span>
+        <strong>供應商評估報告</strong>
+        <span class="tag tb">採購決策</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：評估換鋼珠供應商可行性</div>
+        <div class="pbox">請協助我評估更換鋼珠（Steel Ball）供應商的決策：
+
+現有供應商：[A 廠]，合作 8 年，價格穩定但交期偶有延遲
+候選供應商：[B 廠]，報價低 12%，但無合作記錄
+
+請從以下角度分析：
+1. 切換成本與風險（品質/認證/模具）
+2. 財務影響（年省金額 vs 一次性切換成本）
+3. 供應鏈韌性評估
+4. 建議決策（全換/混用/暫不換）
+
+格式：決策矩陣表格 + 最終建議</div>
+        <div class="presult">輸出：供應商評估決策矩陣 + 建議</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">🗂️</span>
+        <strong>部門週報快速統整</strong>
+        <span class="tag to">部門管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：整合各部門週報給董事長</div>
+        <div class="pbox">以下是業務/研發/生產/品保 四個部門的週報：
+[貼入或上傳各部門週報]
+
+請幫我整合成「董事長版週報摘要」：
+- 本週關鍵成果（3點以內）
+- 需要決策/資源的事項（含建議方向）
+- 下週重點預覽
+格式：一頁 HTML，簡潔易讀，不超過 500 字</div>
+        <div class="presult">輸出：董事長可在 3 分鐘內讀完的週報</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S12: 內部講師 ══════ -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <div class="section-icon icon-green">🎓</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Internal Trainer</div>
+      <h2>內部講師 · 知識整理應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--green3);">📚</div>
+    <div>
+      <strong>適用對象：內部講師、技術帶頭人、資深員工</strong>
+      <p>主要場景：現場操作 SOP 文件化、培訓教材設計、知識轉移、新人課程</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">💡 講師的核心挑戰</div>
+    現場師傅的技術都在腦袋裡，很難說清楚、寫下來。用 Claude 的最大優勢是：你只要「說出來」，它幫你「整理成文件」。<strong>錄音 → 逐字稿 → 丟給 Claude → 5 分鐘出教材。</strong><br><br>
+    ⚠️ <strong>注意</strong>：本節重點是「操作流程」，不是對話框模擬。每個案例都包含「先設定 Skill → 再用 Chat 或 Cowork 操作」的完整步驟。
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--green3);">
+        <span class="pi">📖</span>
+        <strong>現場 SOP 文件化（操作步驟）</strong>
+        <span class="tag tg">知識管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：將師傅的口述整理成標準 SOP</div>
+        <div class="pbox"><strong>【Step 1 建立 Skill — 只需一次】</strong>
+左上角「Customize（自訂）」→「Skills（技能）」→「Create Skill（建立技能）」
+→ 觸發詞設為：整理 SOP
+→ 貼入以下內容後儲存：
+
+你是工廠教材設計師。任務：整理逐字稿為標準 SOP。
+格式：①作業名稱版次 ②適用範圍 ③工具材料清單
+④逐步程序（含注意事項與合格標準）⑤常見錯誤排除
+⑥快速 Checklist（10 項以內）
+語言：繁體中文淺白。格式：HTML 可印製。
+
+<strong>【Step 2 Cowork 執行 — 每次有新錄音時】</strong>
+① 開啟 Claude 桌面 App
+② 將錄音逐字稿 .txt 存到「/教材製作/逐字稿/」
+③ 輸入：
+整理 SOP
+讀取「/教材製作/逐字稿/[檔名].txt」
+產出教材存到「/教材製作/完成/」
+④ 確認計畫後點「Allow（允許）」，約 5 分鐘完成</div>
+        <div class="presult">輸出：可立即印製的標準 SOP + HTML 投影版</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">🎯</span>
+        <strong>培訓課程設計（操作步驟）</strong>
+        <span class="tag tg">教材設計</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：設計新業務的產品培訓課程</div>
+        <div class="pbox"><strong>【Step 1 Chat 直接操作】</strong>
+① 開啟 claude.ai → 點左上角「New Chat（新對話）」
+② 上傳既有教材 PDF 或貼入大綱文字
+③ 輸入：
+
+請幫我設計「鋼珠滑軌基礎知識培訓」課程大綱：
+對象：業務新人（無工程背景）
+目標：2 小時能回答客戶基本技術問題
+涵蓋：構造原理、規格說明、主力產品特色、客戶 Top 10 問題
+格式：大綱（含時間分配）+ 每單元測驗題 3 題
+請產出 HTML 格式，可投影
+
+<strong>【Step 2 在 Artifacts 視窗確認並下載】</strong>
+右側 Artifacts 視窗顯示課程大綱 → 點「Download（下載）」儲存 HTML
+若需調整：直接在對話框說「把第二單元時間縮短 10 分鐘」即可即時修改</div>
+        <div class="presult">輸出：完整 2 小時課程大綱 + 可印製測驗題庫</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">❓</span>
+        <strong>技術 FAQ 知識庫（操作步驟）</strong>
+        <span class="tag tb">知識庫</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：整理客服 Email 建立 FAQ</div>
+        <div class="pbox"><strong>【Step 1 Chat 操作】</strong>
+① 開啟「New Chat（新對話）」
+② 將客服 Email 記錄或客訴清單複製貼入對話框
+③ 輸入：
+
+請整理以上客服紀錄，建立 FAQ 知識庫：
+分類：規格 / 安裝 / 保固 / 認證
+每題：問題 / 標準回答 / 相關型號
+難度分級：第一線可答 / 需轉技術部
+最後加：3 頁快速參考卡（第一線客服用）
+請產出 HTML 格式
+
+<strong>【Step 2 確認與使用】</strong>
+在 Artifacts 視窗確認 FAQ 內容
+點右上角「Copy（複製）」貼入 Word，或「Download（下載）」保存 HTML 版
+Team 方案用戶可將 HTML 上傳至 Project Files，讓全部門即時查閱</div>
+        <div class="presult">輸出：FAQ 知識庫 + 快速參考卡，可直接上線使用</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">🏅</span>
+        <strong>品質異常案例教材（操作步驟）</strong>
+        <span class="tag tgold">品質管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：把品質異常報告轉成培訓教材</div>
+        <div class="pbox"><strong>【Step 1 Chat 操作】</strong>
+① 開啟「New Chat（新對話）」
+② 上傳品質異常報告 PDF，或貼入文字記錄
+③ 輸入：
+
+請根據以上 8 件品質異常報告，製作培訓教材：
+1. 每案例：問題描述 / 根本原因 / 改善措施
+2. 統計：異常類型分佈（圓餅圖）
+3. 前三大高頻問題預防 Checklist
+4. 3 題情境判斷練習題（選擇題，含解析）
+格式：HTML，可在培訓教室投影，請產出完整頁面
+
+<strong>【Step 2 Artifacts 視窗操作】</strong>
+右側 Artifacts 顯示完整教材頁面
+確認無誤 → 點「Download（下載）」→ 用瀏覽器開啟即可投影
+若要調整：「把案例 3 的根本原因說得更詳細」直接在對話框說</div>
+        <div class="presult">輸出：HTML 品質案例教材，可直接投影使用</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S12b: 採購 ══════ -->
+<section class="section" id="s12b">
+  <div class="section-header">
+    <div class="section-icon icon-gold">🛒</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Procurement</div>
+      <h2>採購 · 比價管理應用</h2>
+    </div>
+  </div>
+
+  <div class="persona-header">
+    <div class="persona-avatar" style="background:var(--gold3);">📦</div>
+    <div>
+      <strong>適用對象：採購、資材、供應鏈人員</strong>
+      <p>主要場景：詢價信起草、多家報價比較、供應商評估、合約條款整理</p>
+    </div>
+  </div>
+
+  <div class="callout" style="background:var(--gold3);border-color:var(--gold);">
+    <div class="callout-title">💡 採購使用黃金原則</div>
+    採購最常浪費時間在「整理比較表」和「寫詢價信」。Claude 可以把這兩件事的效率提升 10 倍。<br>
+    重點：先設定 Skill（只做一次），以後每次詢價只要輸入觸發詞，格式永遠一致。
+  </div>
+
+  <div class="prompt-grid">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--gold3);">
+        <span class="pi">📋</span>
+        <strong>多家報價比較（操作步驟）</strong>
+        <span class="tag tgold">採購分析</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：收到 3~5 家報價後快速產出比較表</div>
+        <div class="pbox"><strong>【Step 1 建立 Skill — 只需一次】</strong>
+左上角「Customize（自訂）」→「Skills（技能）」→「Create Skill（建立技能）」
+→ 觸發詞：比較報價
+→ 貼入以下內容後儲存：
+
+你是台灣滑軌廠採購分析師。任務：比較供應商報價，輸出：
+①規格對比（材質/尺寸/承重/認證）②價格比較（單價/MOQ/階梯）
+③交期比較④隱藏成本提示⑤明確採購建議（標示推薦廠商）
+禁區：不確定的規格標注「請向廠商確認」
+格式：HTML 互動報告，結論放最上方
+
+<strong>【Step 2 Cowork 執行】</strong>
+① 將所有報價 PDF/Excel 存入「/採購比價/[品項]/[日期]/」
+② 開啟 Claude 桌面 App
+③ 輸入：
+比較報價
+讀取「/採購比價/鋼珠_6mm/20260415/」所有文件，產出比較報告
+④ 確認計畫後點「Allow（允許）」，約 5 分鐘完成
+⑤ 用瀏覽器開啟 HTML 報告，直接帶入採購會議或寄給主管</div>
+        <div class="presult">輸出：含推薦結論的 HTML 比較報告</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--coral3);">
+        <span class="pi">📧</span>
+        <strong>詢價信批量起草（操作步驟）</strong>
+        <span class="tag tc">採購溝通</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：同時對多家供應商發出詢價信</div>
+        <div class="pbox"><strong>【Step 1 設定 Gmail 串接 — 只需一次】</strong>
+左下角頭像 →「Settings（設定）」→ 左側「Connectors（串接）」
+→ 找到 Gmail → 點「Connect（連接）」→ 完成 Google 帳號授權
+
+<strong>【Step 2 Chat 起草信件】</strong>
+① 開啟「New Chat（新對話）」
+② 輸入：
+
+請為以下供應商各起草一封詢價信：
+需求：6mm 鋼珠、電鍍鋅、年採購 50 萬顆
+需要：單價（階梯）、MOQ、交期、ROHS 認證
+A 廠 / John / john@afactory.com（英文信）
+B 廠 / 李先生 / sales@bfactory.com.tw（中文信）
+語氣：專業、不推銷腔，150 字以內
+
+③ Artifacts 視窗顯示草稿，逐封確認內容
+
+<strong>【Step 3 Cowork 發信（需已授權 Gmail）】</strong>
+確認草稿後輸入：
+「請透過 Gmail 逐封寄出，每封寄前讓我確認」
+⚠️ 每封都要逐一確認，不可全部一次允許</div>
+        <div class="presult">輸出：個人化詢價信草稿 + 逐封確認後發送</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue3);">
+        <span class="pi">🏭</span>
+        <strong>供應商資料整理（操作步驟）</strong>
+        <span class="tag tb">供應商管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：評估是否更換現有供應商</div>
+        <div class="pbox"><strong>【Chat 直接操作】</strong>
+① 開啟「New Chat（新對話）」
+② 貼入或上傳供應商評估資料，輸入：
+
+請幫我評估更換鋼珠供應商的決策：
+現有 A 廠：合作 8 年、價格穩定、偶有交期延誤
+候選 B 廠：報價低 12%、無合作記錄
+
+請從以下角度分析：
+①切換成本與風險（品質/認證/模具）
+②財務影響（年省金額 vs 切換成本）
+③供應鏈韌性評估
+④建議決策（全換 / 混用 / 暫不換）
+格式：決策矩陣表格 + 明確建議結論
+
+<strong>【在 Artifacts 視窗確認】</strong>
+右側 Artifacts 顯示決策矩陣
+若需補充：「假設 B 廠第一批有品質問題，損失估算是多少？」
+直接追問，Claude 會延伸計算</div>
+        <div class="presult">輸出：供應商評估決策矩陣 + 可執行建議</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--teal3);">
+        <span class="pi">📜</span>
+        <strong>合約條款整理（操作步驟）</strong>
+        <span class="tag tg">合約管理</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-scene">場景：收到英文採購合約需快速掌握重點</div>
+        <div class="pbox"><strong>【Chat 直接操作】</strong>
+① 開啟「New Chat（新對話）」
+② 上傳合約 PDF（支援最大 30MB）
+③ 輸入：
+
+請幫我整理這份採購合約的重要條款：
+1. 交貨條件與逾期罰則
+2. 品質驗收標準與退貨條件
+3. 付款條件（預付 / 信用狀 / 月結）
+4. 不可抗力條款
+5. 爭議解決機制（適用法律 / 仲裁地）
+
+請將「對我方不利」的條款用⚠️標注
+格式：條列式，最後給出「談判建議」3 點
+
+⚠️ 注意：Claude 的解析僅供參考，正式合約簽署前請由法務確認
+
+<strong>【Artifacts 操作】</strong>
+右側 Artifacts 顯示條款整理，確認後點「Copy（複製）」貼入 Word</div>
+        <div class="presult">輸出：合約重點摘要 + 不利條款標注 + 談判建議</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S13: 方案 ══════ -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <div class="section-icon icon-coral">💳</div>
+    <div class="section-title-wrap">
+      <div class="section-label">Plans</div>
+      <h2>方案比較與採購建議</h2>
+    </div>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="plan-head">
+        <div class="pn">Free</div>
+        <div class="pp">$0</div>
+        <div class="pu">永久免費</div>
+      </div>
+      <div class="plan-body">
+        <div class="pf">Claude Sonnet 對話</div>
+        <div class="pf">每日有限訊息數</div>
+        <div class="pf">基礎 Artifacts</div>
+        <div class="pf">5 個 Projects</div>
+        <div class="pf no">Opus 模型</div>
+        <div class="pf no">Cowork 功能</div>
+        <div class="pf no">跨對話記憶</div>
+      </div>
+    </div>
+    <div class="plan-card hl">
+      <div class="plan-head" style="background:var(--coral3);">
+        <div class="pn">Pro <span class="tag to" style="font-size:10px;margin-left:4px;">個人推薦</span></div>
+        <div class="pp">$20<span style="font-size:12px;color:var(--text3);">/月</span></div>
+      </div>
+      <div class="plan-body">
+        <div class="pf">Sonnet + Opus 模型</div>
+        <div class="pf">5× 更多訊息量</div>
+        <div class="pf">完整 Artifacts</div>
+        <div class="pf">無限 Projects</div>
+        <div class="pf">Memory 跨對話記憶</div>
+        <div class="pf">Deep Research</div>
+        <div class="pf">Cowork（桌面 App）</div>
+      </div>
+    </div>
+    <div class="plan-card">
+      <div class="plan-head">
+        <div class="pn">Team <span class="tag tgold" style="font-size:10px;margin-left:4px;">企業推薦</span></div>
+        <div class="pp">$25<span style="font-size:12px;color:var(--text3);">/人/月</span></div>
+      </div>
+      <div class="plan-body">
+        <div class="pf">Pro 所有功能</div>
+        <div class="pf">管理員控制台</div>
+        <div class="pf">團隊共享 Projects</div>
+        <div class="pf">資料不用於訓練 ✅</div>
+        <div class="pf">SSO 單一登入</div>
+        <div class="pf">企業發票</div>
+      </div>
+    </div>
+    <div class="plan-card">
+      <div class="plan-head">
+        <div class="pn">Enterprise</div>
+        <div class="pp">客製</div>
+        <div class="pu">依規模報價</div>
+      </div>
+      <div class="plan-body">
+        <div class="pf">Team 所有功能</div>
+        <div class="pf">SAML SSO / SCIM</div>
+        <div class="pf">自訂資料保留</div>
+        <div class="pf">SLA 保障</div>
+        <div class="pf">稽核紀錄</div>
+        <div class="pf">專屬客戶成功</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="wi">⚠️</div>
+    <div>
+      <strong>企業資安提醒</strong>
+      <p>Free / Pro 個人帳號輸入的內容，Anthropic 預設可能用於改善模型。若處理<strong>客戶報價、合約、薪資等機密資料，請一律使用 Team 以上方案</strong>（資料不用於訓練，有企業級資安保障）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ S14: Q&A ══════ -->
+<section class="section" id="s14">
+  <div class="section-header">
+    <div class="section-icon icon-teal">❓</div>
+    <div class="section-title-wrap">
+      <div class="section-label">FAQ</div>
+      <h2>常見問題 Q&amp;A</h2>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>問題</th><th>回答</th></tr></thead>
+      <tbody>
+        <tr><td>Claude 回答的內容都是對的嗎？</td><td>不保證 100% 正確。法規條文、技術規格、財報數字務必自行確認。建議用於「起草/分析/整理」後，由人工審閱再使用。</td></tr>
+        <tr><td>Extended Thinking 到底什麼時候開？</td><td>「人生大決策」等級才需要：如公司 5 年策略規劃、重大投資評估。日常分析、Excel 除錯、文件起草一律用標準模式，Extended Thinking 像渦輪增壓，非常耗流量。</td></tr>
+        <tr><td>Skill 和 Project 有什麼不同？</td><td>Skill = 一組固定指令的「快捷鍵」，輸入觸發詞就啟動，跨對話都可用。Project = 包含特定文件知識庫的「專屬工作空間」，適合特定客戶或長期專案。可以組合使用。</td></tr>
+        <tr><td>Cowork 會自動刪除或修改我的檔案嗎？</td><td>不會自動執行。Cowork 在執行不可逆操作（刪除/發信/修改檔案）前，一定會先顯示計劃並請你確認後才執行。</td></tr>
+        <tr><td>一個帳號可以多人共用嗎？</td><td>Anthropic 使用條款不允許帳號共用。企業建議採用 Team 方案，為每位員工建立獨立帳號，方便管理且合規。</td></tr>
+        <tr><td>Skill 可以分享給同事嗎？</td><td>可以！Customize → Skills → Download，下載 Skill 檔案後直接傳給同事。同事在 Create Skill → Upload 匯入即可。建議部門維護共用 Skill 庫。</td></tr>
+        <tr><td>Connectors 串接後，Claude 看得到我所有信件嗎？</td><td>只在你明確下指令時才讀取，不會主動掃描。每次查詢後資料不會永久保存。可隨時在 Settings → Connectors 中撤銷授權。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>⚡ 快速參考卡</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>我要做…</th><th>用哪個功能</th><th>關鍵動作</th></tr></thead>
+      <tbody>
+        <tr><td>起草客戶開發信</td><td>Chat</td><td>填好背景（誰/要什麼/語氣/字數），直接問</td></tr>
+        <tr><td>Excel 公式壞了</td><td>Chat</td><td>複製錯誤公式 + 說明預期效果，貼進去</td></tr>
+        <tr><td>整理凌亂資料夾</td><td>Cowork</td><td>白話描述你要的整理邏輯，Claude 幫你執行</td></tr>
+        <tr><td>重複性任務一鍵啟動</td><td>Skill</td><td>先在 Chat 測試 6~7 次，滿意後封裝成 Skill</td></tr>
+        <tr><td>讓 Claude 記住公司知識</td><td>Project</td><td>建立 Project，上傳型錄/SOP/合約到 Files</td></tr>
+        <tr><td>串接 Gmail 查信件</td><td>Connectors</td><td>Settings → Connectors → 授權 Gmail</td></tr>
+        <tr><td>輸出美觀的報表/儀表板</td><td>Chat（任何功能）</td><td>在指令結尾加「請產出 HTML 互動式報告」</td></tr>
+        <tr><td>不知道怎麼下指令</td><td>Chat</td><td>問「我要做 XXX，你需要我提供哪些資訊？」</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:40px;padding-top:28px;border-top:2px dashed var(--border);color:var(--text3);font-size:12px;max-width:700px;">
+    <strong style="color:var(--text2);">⚠️ 免責聲明</strong><br>
+    本教學手冊為內部教育訓練用途，內容僅供參考。Claude 的回應不構成法律、財務或專業建議。涉及法規遵循、合約審閱或重大決策，請諮詢專業人員並以官方文件為準。Anthropic 的產品功能與方案定價可能隨時更新，請以 claude.ai 官網最新公告為準。
+  </div>
+</section>
+
+</main>
+
+<script>
+// Active nav highlight on scroll
+const secs = document.querySelectorAll('.section[id]');
+const links = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+// Mobile menu toggle
+if(window.innerWidth <= 768){
+  document.body.addEventListener('click',e=>{
+    const sb=document.querySelector('.sidebar');
+    if(e.target===document.body&&e.target.tagName==='BODY'){
+      if(e.clientX<60&&e.clientY<60)sb.classList.toggle('open');
+      else if(!sb.contains(e.target))sb.classList.remove('open');
+    }
+  });
+  document.addEventListener('click',e=>{
+    const sb=document.querySelector('.sidebar');
+    if(e.target.closest('.nav-link')){
+      sb.classList.remove('open');
+    }
+  });
+}
+</script>
+</body>
+</html>
